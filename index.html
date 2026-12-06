@@ -129,6 +129,37 @@ h1{font-size:15.5px;margin:0;font-weight:700;letter-spacing:-.1px;line-height:1.
 td.star, th.star{width:26px;padding-left:0;text-align:left}
 .star-btn{border:0;background:transparent;color:var(--line);font-size:15px;line-height:1;cursor:pointer;padding:2px}
 .star-btn.on{color:var(--market)}
+/* ---------- currency picker ---------- */
+.pick{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:right}
+.pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick i{font-style:normal;font-size:10px;color:var(--faint);flex:0 0 auto}
+.pick:active{transform:scale(.99)}
+.sheet-wrap{position:fixed;inset:0;z-index:30;display:none}
+.sheet-wrap.open{display:block}
+.sheet-back{position:absolute;inset:0;background:rgba(6,20,17,.45);opacity:0;transition:opacity .2s}
+.sheet-wrap.open .sheet-back{opacity:1}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:80vh;display:flex;flex-direction:column;
+  background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.35);
+  transform:translateY(100%);transition:transform .24s ease}
+.sheet-wrap.open .sheet{transform:translateY(0)}
+.sheet-grab{width:38px;height:4px;border-radius:99px;background:var(--line);margin:9px auto 2px;flex:0 0 auto}
+.sheet-h{display:flex;align-items:center;gap:8px;padding:10px 14px 10px;flex:0 0 auto;border-bottom:1px solid var(--line)}
+.sheet-q{flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);font:inherit;font-size:16px;font-weight:600}
+.sheet-q:focus{outline:none;border-color:var(--accent)}
+.sheet-x{border:0;background:transparent;color:var(--faint);font-size:16px;cursor:pointer;padding:6px;flex:0 0 auto}
+.sheet-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 6px 18px;flex:1 1 auto}
+.pickrow{display:flex;flex-direction:column;gap:1px;width:100%;text-align:right;border:0;background:transparent;
+  color:var(--ink);font:inherit;padding:11px 12px;border-radius:12px;cursor:pointer;position:relative}
+.pickrow:active{background:var(--accent-soft)}
+.pickrow.on{background:var(--accent-soft)}
+.pr-t{font-size:13.5px;font-weight:700}
+.pr-star{font-style:normal;color:var(--market);font-size:11px;margin-inline-start:4px}
+.pr-s{font-size:10.5px;color:var(--faint)}
+.pr-ok{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--accent);font-size:13px;font-weight:700}
+.sheet-empty{text-align:center;color:var(--faint);font-size:12px;padding:26px 0}
 /* ---------- install bar ---------- */
 .install{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 24px);max-width:500px;
   display:none;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;
@@ -280,7 +311,7 @@ footer{padding:2px 4px 0}
         <div class="conv-lbl">المبلغ</div>
         <div class="conv-inline">
           <input id="amt" type="number" inputmode="decimal" step="any" min="0" value="1" aria-label="المبلغ">
-          <select id="from" aria-label="من عملة"></select>
+          <button class="pick" id="fromBtn" type="button" aria-label="من عملة"><span id="fromLabel">دولار أمريكي</span><i>▾</i></button>
         </div>
       </div>
       <button class="swapbtn" id="swap" aria-label="عكس العملتين" title="عكس">⇅</button>
@@ -288,7 +319,7 @@ footer{padding:2px 4px 0}
         <div class="conv-lbl">النتيجة</div>
         <div class="conv-inline">
           <div class="conv-out" id="out">—</div>
-          <select id="to" aria-label="إلى عملة"></select>
+          <button class="pick" id="toBtn" type="button" aria-label="إلى عملة"><span id="toLabel">مصر</span><i>▾</i></button>
         </div>
       </div>
       <div class="conv-src" id="convSrc">—</div>
@@ -361,6 +392,18 @@ footer{padding:2px 4px 0}
     </div>
     <div class="footnote" id="footnote"></div>
   </footer>
+</div>
+
+<div class="sheet-wrap" id="sheetWrap" aria-hidden="true">
+  <div class="sheet-back" id="sheetBack"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="اختر العملة">
+    <div class="sheet-grab"></div>
+    <div class="sheet-h">
+      <input class="sheet-q" id="sheetQ" type="search" inputmode="search" autocomplete="off" placeholder="ابحث باسم الدولة…" aria-label="بحث عن دولة">
+      <button class="sheet-x" id="sheetX" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="sheet-list" id="sheetList"></div>
+  </div>
 </div>
 
 <div class="install" id="install">
@@ -599,10 +642,49 @@ function saveFav(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(FAV)); } 
 function toggleFav(c){
   var i = FAV.indexOf(c);
   if (i >= 0) FAV.splice(i,1); else FAV.unshift(c);
-  saveFav(); VIEW = sortedRows(); renderTable(); fillSelects();
+  saveFav(); VIEW = sortedRows(); renderTable(); buildList(); updateLabels(); if (PICK) renderPicker();
 }
 
-/* ---------------- converter ---------------- */
+/* ---------------- converter + currency picker ---------------- */
+var CURNAME = {
+  "USD":"دولار أمريكي","EUR":"يورو","GBP":"جنيه إسترليني","EGP":"جنيه مصري","LYD":"دينار ليبي",
+  "SAR":"ريال سعودي","AED":"درهم إماراتي","KWD":"دينار كويتي","QAR":"ريال قطري","BHD":"دينار بحريني",
+  "OMR":"ريال عماني","JOD":"دينار أردني","TRY":"ليرة تركية","NGN":"نيرة نيجيرية","SDG":"جنيه سوداني",
+  "TND":"دينار تونسي","DZD":"دينار جزائري","MAD":"درهم مغربي","IQD":"دينار عراقي","SYP":"ليرة سورية",
+  "LBP":"ليرة لبنانية","YER":"ريال يمني","ILS":"شيكل","IRR":"ريال إيراني","PKR":"روبية باكستانية",
+  "INR":"روبية هندية","CNY":"يوان صيني","JPY":"ين ياباني","KRW":"وون كوري","RUB":"روبل روسي",
+  "CHF":"فرنك سويسري","CAD":"دولار كندي","AUD":"دولار أسترالي","NZD":"دولار نيوزيلندي",
+  "SEK":"كرونة سويدية","NOK":"كرونة نرويجية","DKK":"كرونة دنماركية","PLN":"زلوتي بولندي",
+  "CZK":"كرونة تشيكية","HUF":"فورنت هنغاري","RON":"ليو روماني","ZAR":"راند جنوب أفريقي",
+  "BRL":"ريال برازيلي","MXN":"بيزو مكسيكي","ARS":"بيزو أرجنتيني","KES":"شلن كيني","ETB":"بير إثيوبي",
+  "GHS":"سيدي غاني","XOF":"فرنك غرب أفريقي","XAF":"فرنك وسط أفريقي","SOS":"شلن صومالي",
+  "DJF":"فرنك جيبوتي","MRU":"أوقية موريتانية","AFN":"أفغاني","AMD":"درام أرميني","AZN":"مانات أذربيجاني",
+  "GEL":"لاري جورجي","KZT":"تينغي كازاخي","UZS":"سوم أوزبكي","BDT":"تاكا بنغلاديشية","IDR":"روبية إندونيسية",
+  "MYR":"رينغيت ماليزي","THB":"بات تايلاندي","PHP":"بيزو فلبيني","VND":"دونغ فيتنامي","SGD":"دولار سنغافوري",
+  "HKD":"دولار هونغ كونغ","TWD":"دولار تايواني","BGN":"ليف بلغاري","RSD":"دينار صربي",
+  "UAH":"هريفنيا أوكرانية","BYN":"روبل بيلاروسي","MZN":"متكال موزمبيقي","TZS":"شلن تنزاني",
+  "UGX":"شلن أوغندي","RWF":"فرنك رواندي","ZMW":"كواشا زامبي","AOA":"كوانزا أنغولية","XCD":"دولار شرق كاريبي",
+  "TTD":"دولار ترينيداد","JMD":"دولار جامايكي","DOP":"بيزو دومنيكاني","GTQ":"كتزال غواتيمالي",
+  "CRC":"كولون كوستاريكي","PAB":"بالبوا بنمي","UYU":"بيزو أوروغواي","BOB":"بوليفيانو بوليفي",
+  "PYG":"غواراني باراغواي","PEN":"سول بيروفي","CLP":"بيزو تشيلي","COP":"بيزو كولومبي",
+  "ISK":"كرونة آيسلندية","ALL":"ليك ألباني","MKD":"دينار مقدوني",
+  "BAM":"مارك بوسني","MDL":"ليو مولدوفي","GMD":"دالاسي غامبي","SLE":"ليوني سيراليوني",
+  "GNF":"فرنك غيني","LRD":"دولار ليبيري","CDF":"فرنك كونغولي","MGA":"أرياري مدغشقري","MUR":"روبية موريشيوسية"
+};
+var SEL = {from:"USD", to:"EG"};
+var PICK = null;
+var LIST = [];
+
+function norm(s){
+  return String(s || "")
+    .replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, "")
+    .replace(/[أإآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه")
+    .replace(/ؤ/g, "و").replace(/ئ/g, "ي")
+    .replace(/\s+/g, " ").trim().toLowerCase();
+}
+function curName(code){ return CURNAME[code] || ""; }
+function nameOf(c){ return c === "USD" ? "دولار أمريكي" : (AR[c] || c); }
+
 function rateFor(c){
   if (c === "USD") return {v:1, kind:"mkt", d:null};
   var r = SNAP.byC[c]; if (!r) return null;
@@ -610,29 +692,66 @@ function rateFor(c){
   if (r.off) return {v:r.off, kind:"off", d:r.offDate};
   return null;
 }
-function fillSelects(){
-  if (!SNAP) return;
-  var list = [{c:"USD", n:"دولار أمريكي"}];
-  SNAP.rows.forEach(function(r){ list.push({c:r.c, n:AR[r.c]}); });
-  list.sort(function(a,b){
-    if (a.c === "USD") return -1;
-    if (b.c === "USD") return 1;
+function buildList(){
+  LIST = [{c:"USD", n:"دولار أمريكي", cur:"USD"}];
+  SNAP.rows.forEach(function(r){ LIST.push({c:r.c, n:AR[r.c], cur:r.cur}); });
+}
+function updateLabels(){
+  $("fromLabel").textContent = nameOf(SEL.from);
+  $("toLabel").textContent = nameOf(SEL.to);
+}
+function renderPicker(){
+  var q = norm($("sheetQ").value);
+  var items = LIST.slice();
+  items.sort(function(a, b){
     var fa = FAV.indexOf(a.c), fb = FAV.indexOf(b.c);
     if (fa >= 0 || fb >= 0) { if (fa < 0) return 1; if (fb < 0) return -1; return fa - fb; }
+    if (a.c === "USD") return -1;
+    if (b.c === "USD") return 1;
     return a.n.localeCompare(b.n, "ar");
   });
-  ["from","to"].forEach(function(id){
-    var sel = $(id), cur = sel.value, def = (id === "from") ? "USD" : "EG";
-    sel.innerHTML = list.map(function(o){ return '<option value="' + o.c + '">' + o.n + '</option>'; }).join("");
-    var has = false;
-    for (var i = 0; i < list.length; i++) { if (list[i].c === cur) { has = true; break; } }
-    sel.value = has ? cur : def;
-  });
+  if (q) {
+    items = items.filter(function(o){
+      return norm(o.n).indexOf(q) >= 0 || (curName(o.cur) && norm(curName(o.cur)).indexOf(q) >= 0);
+    });
+  }
+  var html = items.map(function(o){
+    var sub = curName(o.cur);
+    var on = (o.c === SEL[PICK]);
+    return '<button class="pickrow' + (on ? ' on' : '') + '" type="button" data-c="' + o.c + '">' +
+      '<span class="pr-t">' + o.n + (FAV.indexOf(o.c) >= 0 ? ' <i class="pr-star">\u2605</i>' : '') + '</span>' +
+      (sub ? '<span class="pr-s">' + sub + '</span>' : '') +
+      (on ? '<span class="pr-ok">\u2713</span>' : '') +
+    '</button>';
+  }).join("");
+  $("sheetList").innerHTML = html || '<div class="sheet-empty">مفيش دولة بالاسم ده</div>';
+}
+function openPicker(which){
+  if (!SNAP) return;
+  PICK = which;
+  $("sheetQ").value = "";
+  renderPicker();
+  $("sheetWrap").classList.add("open");
+  $("sheetWrap").setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  setTimeout(function(){ try { $("sheetQ").focus(); } catch(e){} }, 240);
+}
+function closePicker(){
+  $("sheetWrap").classList.remove("open");
+  $("sheetWrap").setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+  PICK = null;
+}
+function choose(c){
+  if (PICK) SEL[PICK] = c;
+  closePicker();
+  updateLabels();
+  convert();
 }
 function convert(){
   if (!SNAP) return;
   var amt = parseFloat(($("amt").value || "").replace(",", "."));
-  var f = $("from").value, t = $("to").value;
+  var f = SEL.from, t = SEL.to;
   var rf = rateFor(f), rt = rateFor(t);
   if (!isFinite(amt) || amt < 0 || !rf || !rt) { $("out").textContent = "—"; $("convSrc").textContent = "—"; return; }
   var v = amt * rt.v / rf.v;
@@ -712,7 +831,8 @@ function render(){
   VIEW = sortedRows();
   renderTable();
   renderNotes();
-  fillSelects();
+  buildList();
+  updateLabels();
   convert();
 }
 
@@ -884,10 +1004,18 @@ $("installX").addEventListener("click", hideInstall);
 $("theme").addEventListener("click", toggleTheme);
 $("share").addEventListener("click", doShare);
 $("amt").addEventListener("input", convert);
-$("from").addEventListener("change", convert);
-$("to").addEventListener("change", convert);
+$("fromBtn").addEventListener("click", function(){ openPicker("from"); });
+$("toBtn").addEventListener("click", function(){ openPicker("to"); });
+$("sheetQ").addEventListener("input", renderPicker);
+$("sheetX").addEventListener("click", closePicker);
+$("sheetBack").addEventListener("click", closePicker);
+$("sheetList").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".pickrow") : null;
+  if (b) choose(b.getAttribute("data-c"));
+});
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && PICK) closePicker(); });
 $("swap").addEventListener("click", function(){
-  var a = $("from").value; $("from").value = $("to").value; $("to").value = a; convert();
+  var a = SEL.from; SEL.from = SEL.to; SEL.to = a; updateLabels(); convert();
 });
 $("tbody").addEventListener("click", function(e){
   var b = e.target.closest ? e.target.closest(".star-btn") : null;
