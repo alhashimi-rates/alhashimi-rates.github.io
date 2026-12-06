@@ -4,6 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b34">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="هاشم لمعرفة أسعار العملات">
+<meta property="og:title" content="هاشم لمعرفة أسعار العملات">
+<meta property="og:description" content="سعر السوق وسعر جوجل والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، وكل رقم بمصدره.">
+<meta property="og:url" content="https://alhashimi-rates.github.io/">
+<meta property="og:image" content="https://alhashimi-rates.github.io/og.png">
+<meta property="og:image:secure_url" content="https://alhashimi-rates.github.io/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="هاشم لمعرفة أسعار العملات">
+<meta property="og:locale" content="ar_AR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هاشم لمعرفة أسعار العملات">
+<meta name="twitter:description" content="سعر السوق وسعر جوجل والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، وكل رقم بمصدره.">
+<meta name="twitter:image" content="https://alhashimi-rates.github.io/og.png">
 <title>هاشم لمعرفة أسعار العملات</title>
 <meta name="description" content="هاشم لمعرفة أسعار العملات — سعر السوق وسعر جوجل والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، مع مصدر كل رقم.">
 <style>
@@ -40,7 +60,8 @@ body{
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 18px}
 .brand{display:flex;align-items:center;gap:11px;min-width:0}
 .mark{width:34px;height:34px;border-radius:11px;background:var(--accent);color:#fff;display:grid;place-items:center;
-  font-weight:800;font-size:15px;flex:0 0 auto}
+  font-weight:800;font-size:15px;flex:0 0 auto;overflow:hidden;padding:0}
+.mark img{width:100%;height:100%;display:block}
 h1{font-size:15.5px;margin:0;font-weight:700;letter-spacing:-.1px;line-height:1.35}
 .sub{margin:2px 0 0;font-size:11px;color:var(--muted);font-weight:500}
 .btn{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--ink-2);
@@ -108,6 +129,18 @@ h1{font-size:15.5px;margin:0;font-weight:700;letter-spacing:-.1px;line-height:1.
 td.star, th.star{width:26px;padding-left:0;text-align:left}
 .star-btn{border:0;background:transparent;color:var(--line);font-size:15px;line-height:1;cursor:pointer;padding:2px}
 .star-btn.on{color:var(--market)}
+/* ---------- install bar ---------- */
+.install{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:calc(100% - 24px);max-width:500px;
+  display:none;align-items:center;gap:11px;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  padding:11px 12px;box-shadow:0 10px 34px -10px rgba(9,32,28,.45);z-index:15}
+.install.show{display:flex}
+.install img{width:38px;height:38px;border-radius:10px;flex:0 0 auto;display:block}
+.install .it{flex:1;min-width:0}
+.install .it b{display:block;font-size:12.5px;font-weight:700;color:var(--ink)}
+.install .it span{display:block;font-size:10.5px;color:var(--faint);margin-top:1px;line-height:1.5}
+.install .ib{border:0;background:var(--accent);color:#fff;font:inherit;font-size:12px;font-weight:700;
+  padding:9px 15px;border-radius:11px;cursor:pointer;flex:0 0 auto}
+.install .ix{border:0;background:transparent;color:var(--faint);font-size:14px;cursor:pointer;padding:2px 3px;flex:0 0 auto;line-height:1}
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:var(--bg);
   font-size:12px;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none}
@@ -194,7 +227,7 @@ footer{padding:2px 4px 0}
 <div class="wrap">
   <header>
     <div class="brand">
-      <div class="mark">⇄</div>
+      <div class="mark"><img src="icon.svg" alt=""></div>
       <div>
         <h1>هاشم لمعرفة أسعار العملات</h1>
         <p class="sub">سوق · جوجل · رسمي — وكل رقم بمصدره</p>
@@ -317,6 +350,16 @@ footer{padding:2px 4px 0}
     </div>
     <div class="footnote" id="footnote"></div>
   </footer>
+</div>
+
+<div class="install" id="install">
+  <img src="icon.svg" alt="">
+  <div class="it">
+    <b>ثبّت التطبيق على شاشتك</b>
+    <span id="installSub">يفتح بضغطة، من غير ما تدوّر على اللينك</span>
+  </div>
+  <button class="ib" id="installBtn">تثبيت</button>
+  <button class="ix" id="installX" aria-label="إغلاق">✕</button>
 </div>
 
 <script>
@@ -704,6 +747,31 @@ function load(){
   });
 }
 
+/* ---------------- install (PWA) ---------------- */
+var INSTALL_KEY = "rates.install.v1";
+var deferredPrompt = null;
+function installedAlready(){
+  try {
+    if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    if (navigator.standalone === true) return true;
+  } catch(e){}
+  return false;
+}
+function installDismissed(){ try { return localStorage.getItem(INSTALL_KEY) === "1"; } catch(e){ return false; } }
+function showInstall(){
+  if (installedAlready() || installDismissed()) return;
+  $("install").className = "install show";
+}
+function hideInstall(remember){
+  $("install").className = "install";
+  if (remember) { try { localStorage.setItem(INSTALL_KEY, "1"); } catch(e){} }
+}
+function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+window.addEventListener("beforeinstallprompt", function(e){
+  e.preventDefault(); deferredPrompt = e; showInstall();
+});
+window.addEventListener("appinstalled", function(){ deferredPrompt = null; hideInstall(true); });
+
 function boot(){
   initTheme();
   try {
@@ -719,6 +787,17 @@ function boot(){
 $("refresh").addEventListener("click", load);
 $("retry").addEventListener("click", load);
 $("q").addEventListener("input", renderTable);
+$("installBtn").addEventListener("click", function(){
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; hideInstall(true); });
+  } else if (isIOS()) {
+    $("installSub").textContent = "من زر المشاركة في سفاري، اختر: إضافة إلى الشاشة الرئيسية.";
+  } else {
+    $("installSub").textContent = "من قائمة المتصفح ⋮ اختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.";
+  }
+});
+$("installX").addEventListener("click", function(){ hideInstall(true); });
 $("theme").addEventListener("click", toggleTheme);
 $("share").addEventListener("click", doShare);
 $("amt").addEventListener("input", convert);
@@ -754,6 +833,19 @@ window.addEventListener("touchend", function(){
 }, {passive:true});
 
 window.addEventListener("online", function(){ if (!SNAP) load(); });
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  });
+}
+/* browsers with no install event (iOS Safari, Firefox): offer the manual route */
+setTimeout(function(){
+  if (!deferredPrompt && !installedAlready() && !installDismissed()) {
+    if (isIOS() || /Firefox/.test(navigator.userAgent)) showInstall();
+  }
+}, 3500);
+
 boot();
 </script>
 </body>

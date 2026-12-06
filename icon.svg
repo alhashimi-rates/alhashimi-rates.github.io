@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0.35" y2="1">
+<stop offset="0" stop-color="#135a4b"/><stop offset="0.55" stop-color="#0d3b34"/><stop offset="1" stop-color="#07231e"/>
+</linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#f3d089"/><stop offset="1" stop-color="#c9922f"/>
+</linearGradient>
+<linearGradient id="mint" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#a7f0dd"/><stop offset="1" stop-color="#4fbfa6"/>
+</linearGradient>
+</defs>
+<rect width="512" height="512" rx="118" fill="url(#bg)"/>
+<circle cx="256" cy="210" r="180" fill="#ffffff" opacity="0.05"/>
+<path d="M121.4,217.4 A140.0,140.0 0 0 1 390.6,217.4" fill="none" stroke="url(#gold)" stroke-width="54.0"/>
+<path d="M408.2,278.9 L346.4,230.1 L434.8,204.7 Z" fill="url(#gold)"/>
+<path d="M390.6,294.6 A140.0,140.0 0 0 1 121.4,294.6" fill="none" stroke="url(#mint)" stroke-width="54.0"/>
+<path d="M103.8,233.1 L165.6,281.9 L77.2,307.3 Z" fill="url(#mint)"/>
+</svg>
