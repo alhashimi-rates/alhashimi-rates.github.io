@@ -141,6 +141,17 @@ td.star, th.star{width:26px;padding-left:0;text-align:left}
 .install .ib{border:0;background:var(--accent);color:#fff;font:inherit;font-size:12px;font-weight:700;
   padding:9px 15px;border-radius:11px;cursor:pointer;flex:0 0 auto}
 .install .ix{border:0;background:transparent;color:var(--faint);font-size:14px;cursor:pointer;padding:2px 3px;flex:0 0 auto;line-height:1}
+.install .ib:disabled{opacity:.65;cursor:default}
+.install .prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:transparent;border-radius:0 0 16px 16px;
+  overflow:hidden;display:none}
+.install .prog i{display:block;height:100%;width:36%;border-radius:3px;background:var(--accent)}
+.install.busy .prog{display:block;background:var(--line)}
+.install.busy .prog i{animation:slide 1.15s ease-in-out infinite}
+@keyframes slide{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}
+.install.done .prog{display:block;background:var(--accent)}
+.install.done .prog i{width:100%;transform:none;animation:none;background:var(--accent)}
+.install.done .it b{color:var(--accent)}
+.install.cancel .it b{color:var(--market)}
 /* ---------- toast ---------- */
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:var(--bg);
   font-size:12px;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none}
@@ -355,11 +366,12 @@ footer{padding:2px 4px 0}
 <div class="install" id="install">
   <img src="icon.svg" alt="">
   <div class="it">
-    <b>ثبّت التطبيق على شاشتك</b>
+    <b id="installTitle">ثبّت التطبيق على شاشتك</b>
     <span id="installSub">يفتح بضغطة، من غير ما تدوّر على اللينك</span>
   </div>
   <button class="ib" id="installBtn">تثبيت</button>
   <button class="ix" id="installX" aria-label="إغلاق">✕</button>
+  <div class="prog" id="prog"><i></i></div>
 </div>
 
 <script>
@@ -748,29 +760,109 @@ function load(){
 }
 
 /* ---------------- install (PWA) ---------------- */
-var INSTALL_KEY = "rates.install.v1";
 var deferredPrompt = null;
+var installHidden = false;      /* this visit only */
+var installBusy = false;
+var installTimer = null;
+
 function installedAlready(){
   try {
     if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    if (window.matchMedia && window.matchMedia("(display-mode: minimal-ui)").matches) return true;
     if (navigator.standalone === true) return true;
   } catch(e){}
   return false;
 }
-function installDismissed(){ try { return localStorage.getItem(INSTALL_KEY) === "1"; } catch(e){ return false; } }
-function showInstall(){
-  if (installedAlready() || installDismissed()) return;
-  $("install").className = "install show";
+function setBar(state){
+  var b = $("install");
+  b.classList.remove("busy","done","cancel");
+  if (state) b.classList.add(state);
 }
-function hideInstall(remember){
-  $("install").className = "install";
-  if (remember) { try { localStorage.setItem(INSTALL_KEY, "1"); } catch(e){} }
+function showInstall(){
+  if (installHidden || installedAlready()) return;
+  $("install").classList.add("show");
+}
+function hideInstall(){
+  installHidden = true;
+  $("install").classList.remove("show");
 }
 function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function installManual(){
+  setBar("cancel");
+  $("installTitle").textContent = "ثبّت التطبيق على شاشتك";
+  $("installBtn").disabled = false;
+  $("installBtn").textContent = "تثبيت";
+  if (isIOS()) {
+    $("installSub").textContent = "من زر المشاركة في سفاري، اختر: إضافة إلى الشاشة الرئيسية.";
+  } else {
+    $("installSub").textContent = "من قائمة المتصفح ⋮ اختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.";
+  }
+}
+function installStart(){
+  if (installBusy) return;
+  if (!deferredPrompt) { installManual(); return; }
+  installBusy = true;
+  setBar("busy");
+  $("installBtn").disabled = true;
+  $("installBtn").textContent = "جاري التثبيت…";
+  $("installTitle").textContent = "بنثبّت التطبيق…";
+  $("installSub").textContent = "كمّل الخطوة في النافذة اللي فتحت";
+  installTimer = setTimeout(function(){
+    if (!installBusy) return;
+    installBusy = false;
+    $("installBtn").disabled = false;
+    $("installBtn").textContent = "تثبيت";
+    setBar("cancel");
+    $("installTitle").textContent = "لسه ما اتثبّتش";
+    $("installSub").textContent = "لو النافذة اتقفلت، دوس تثبيت تاني أو ثبّته من قائمة المتصفح.";
+  }, 90000);
+  var p = deferredPrompt;
+  deferredPrompt = null;
+  p.prompt();
+  p.userChoice.then(function(choice){
+    clearTimeout(installTimer);
+    installBusy = false;
+    $("installBtn").disabled = false;
+    if (choice && choice.outcome === "accepted") {
+      setBar("done");
+      $("installTitle").textContent = "تم التثبيت";
+      $("installSub").textContent = "التطبيق بقى على شاشتك، افتحه من الأيقونة.";
+      $("installBtn").textContent = "تم";
+      setTimeout(hideInstall, 2600);
+    } else {
+      setBar("cancel");
+      $("installBtn").textContent = "تثبيت";
+      $("installTitle").textContent = "اتلغى التثبيت";
+      $("installSub").textContent = "دوس تثبيت تاني وقت ما تحب.";
+    }
+  }, function(){
+    clearTimeout(installTimer);
+    installBusy = false;
+    $("installBtn").disabled = false;
+    $("installBtn").textContent = "تثبيت";
+    setBar("cancel");
+  });
+}
+
 window.addEventListener("beforeinstallprompt", function(e){
   e.preventDefault(); deferredPrompt = e; showInstall();
 });
-window.addEventListener("appinstalled", function(){ deferredPrompt = null; hideInstall(true); });
+window.addEventListener("appinstalled", function(){
+  deferredPrompt = null;
+  clearTimeout(installTimer);
+  installBusy = false;
+  setBar("done");
+  $("installBtn").disabled = false;
+  $("installBtn").textContent = "تم";
+  $("installTitle").textContent = "تم التثبيت";
+  $("installSub").textContent = "التطبيق بقى على شاشتك، افتحه من الأيقونة.";
+  setTimeout(hideInstall, 2600);
+});
+if (navigator.getInstalledRelatedApps) {
+  navigator.getInstalledRelatedApps().then(function(list){
+    if (list && list.length) { installHidden = true; $("install").classList.remove("show"); }
+  }).catch(function(){});
+}
 
 function boot(){
   initTheme();
@@ -787,17 +879,8 @@ function boot(){
 $("refresh").addEventListener("click", load);
 $("retry").addEventListener("click", load);
 $("q").addEventListener("input", renderTable);
-$("installBtn").addEventListener("click", function(){
-  if (deferredPrompt) {
-    deferredPrompt.prompt();
-    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; hideInstall(true); });
-  } else if (isIOS()) {
-    $("installSub").textContent = "من زر المشاركة في سفاري، اختر: إضافة إلى الشاشة الرئيسية.";
-  } else {
-    $("installSub").textContent = "من قائمة المتصفح ⋮ اختر: تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية.";
-  }
-});
-$("installX").addEventListener("click", function(){ hideInstall(true); });
+$("installBtn").addEventListener("click", installStart);
+$("installX").addEventListener("click", hideInstall);
 $("theme").addEventListener("click", toggleTheme);
 $("share").addEventListener("click", doShare);
 $("amt").addEventListener("input", convert);
@@ -839,12 +922,8 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(function(){});
   });
 }
-/* browsers with no install event (iOS Safari, Firefox): offer the manual route */
-setTimeout(function(){
-  if (!deferredPrompt && !installedAlready() && !installDismissed()) {
-    if (isIOS() || /Firefox/.test(navigator.userAgent)) showInstall();
-  }
-}, 3500);
+/* the install control is always present when the page runs in a browser tab */
+setTimeout(function(){ showInstall(); }, 600);
 
 boot();
 </script>
