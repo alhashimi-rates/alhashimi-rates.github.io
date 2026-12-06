@@ -4,16 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b34">
-<title>أسعار العملات — مصر وليبيا</title>
+<title>أسعار العملات — سوق وجوجل ورسمي</title>
 <style>
 :root{
   --bg:#eef2f0; --card:#ffffff; --ink:#0f1f1c; --muted:#5f726d; --line:#e3e9e6;
   --accent:#0d6b5c; --accent-soft:#e6f4f0; --warn:#8a5a00; --warn-bg:#fdf3dc;
+  --blue:#1b4f9c; --blue-bg:#e8effa;
   --shadow:0 1px 2px rgba(9,32,28,.06),0 8px 24px rgba(9,32,28,.05);
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#0b1512; --card:#121e1b; --ink:#eef4f2; --muted:#93a8a2; --line:#22302c;
     --accent:#4fd1b5; --accent-soft:#14302a; --warn:#f0c069; --warn-bg:#2a2317;
+    --blue:#8db4f0; --blue-bg:#16233a;
     --shadow:0 1px 2px rgba(0,0,0,.4); }
 }
 *{box-sizing:border-box}
@@ -38,17 +40,20 @@ h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
 .btn.spin svg{animation:spin .9s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
-.hero-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.cardhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.cardhead h2{font-size:14px;margin:0;font-weight:800}
+.cardhead .hint{font-size:10.5px;color:var(--muted);text-align:left}
 .pill{font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);
   padding:5px 10px;border-radius:999px;white-space:nowrap}
 .asof{font-size:10.5px;color:var(--muted)}
 .asof b{font-weight:700;color:var(--ink)}
 .pairrow{padding:11px 0;border-top:1px solid var(--line)}
 .pairrow:first-of-type{border-top:0;padding-top:0}
-.tagrow{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.tagrow{display:flex;align-items:center;gap:6px;margin-bottom:7px;flex-wrap:wrap}
 .tag{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.2px}
-.tag.off{background:var(--accent-soft);color:var(--accent)}
 .tag.mkt{background:var(--warn-bg);color:var(--warn)}
+.tag.mid{background:var(--blue-bg);color:var(--blue)}
+.tag.off{background:var(--accent-soft);color:var(--accent)}
 .tagsub{font-size:10px;color:var(--muted)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cell .big{font-size:25px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.15}
@@ -58,42 +63,41 @@ h1{font-size:19px;margin:0;font-weight:800;letter-spacing:-.2px}
 .gaps{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:11px;border-top:1px dashed var(--line)}
 .gapbadge{font-size:10.5px;font-weight:700;padding:4px 9px;border-radius:999px;background:var(--warn-bg);color:var(--warn)}
 .gapbadge.ok{background:var(--accent-soft);color:var(--accent)}
-.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;margin-bottom:4px}
-.seg button{flex:1;border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;
-  padding:7px 0;border-radius:9px;cursor:pointer}
-.seg button[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.09)}
-table{width:100%;border-collapse:collapse;margin-top:6px}
-th{font-size:10px;color:var(--muted);font-weight:700;text-align:center;padding:8px 0 6px}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;color:var(--muted);font-weight:700;text-align:center;padding:8px 0 6px;white-space:nowrap}
 th:first-child{text-align:right;padding-right:2px}
 td{padding:9px 0;border-top:1px solid var(--line);vertical-align:middle;text-align:center}
 td:first-child{text-align:right;padding-right:2px}
-.cur{display:flex;align-items:center;gap:7px}
-.cur .sym{width:26px;height:26px;border-radius:9px;background:var(--bg);display:grid;place-items:center;
-  font-size:12px;font-weight:800;color:var(--muted);flex:0 0 auto}
-.cur .nm{font-size:12.5px;font-weight:700;line-height:1.2}
-.cur .cd{font-size:9.5px;color:var(--muted)}
-.v{font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
+.nm{font-size:12.5px;font-weight:700;line-height:1.2}
+.v{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v.mid{color:var(--blue);font-weight:600}
 .d{font-size:9px;color:var(--muted);margin-top:1px}
-.d.stale{color:var(--warn)}
-.gp{font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums}
-.gp.up{color:#b4531a}
-.gp.down{color:var(--accent)}
-@media (prefers-color-scheme: dark){ .gp.up{color:#f0a06a} }
-.note{font-size:11px;color:var(--muted);background:transparent;border:1px dashed var(--line);box-shadow:none}
+.chip{display:inline-block;font-size:9px;font-weight:800;padding:1px 6px;border-radius:999px;margin-top:2px}
+.chip.off{background:var(--accent-soft);color:var(--accent)}
+.chip.no{background:var(--bg);color:var(--muted)}
+.chip.mkt{background:var(--warn-bg);color:var(--warn)}
+.srcnote{font-size:10px;color:var(--muted);margin:-2px 0 8px}
+.search{width:100%;padding:10px 12px;border-radius:13px;border:1px solid var(--line);background:var(--bg);
+  color:var(--ink);font:inherit;font-size:13px;margin-bottom:4px}
+.search::placeholder{color:var(--muted)}
+.search:focus{outline:2px solid var(--accent);outline-offset:1px}
+.count{font-size:10.5px;color:var(--muted);margin:6px 0 0}
+.note{font-size:11px;color:var(--muted);border:1px dashed var(--line);box-shadow:none}
 .note b{color:var(--ink)}
-.note .row{display:flex;gap:7px;align-items:flex-start;margin-top:5px}
+.note .row{display:flex;gap:7px;align-items:flex-start;margin-top:6px}
 .note .row:first-child{margin-top:0}
 .dot{width:5px;height:5px;border-radius:50%;background:var(--warn);margin-top:6px;flex:0 0 auto}
-footer{font-size:10px;color:var(--muted);line-height:1.7;padding:4px 4px 0}
-footer .src{display:flex;flex-wrap:wrap;gap:4px 10px;margin-bottom:6px}
-footer .src span{white-space:nowrap}
+.dot.b{background:var(--blue)} .dot.g{background:var(--accent)}
+footer{font-size:10px;color:var(--muted);line-height:1.8;padding:4px 4px 0}
+footer a{color:var(--accent);text-decoration:none}
+footer .src{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}
 .banner{display:none;align-items:flex-start;gap:9px;background:var(--warn-bg);color:var(--warn);
   border-radius:14px;padding:11px 12px;font-size:11.5px;font-weight:600;margin-bottom:12px}
 .banner.show{display:flex}
 .banner button{margin-inline-start:auto;border:1px solid currentColor;background:transparent;color:inherit;
   font:inherit;font-size:11px;font-weight:800;padding:4px 9px;border-radius:9px;cursor:pointer;flex:0 0 auto}
 .loading .num{opacity:.35}
-.skel{display:inline-block;min-width:74px;height:24px;border-radius:7px;background:var(--line);
+.skel{display:inline-block;min-width:60px;height:20px;border-radius:7px;background:var(--line);
   animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.5}50%{opacity:.95}}
 .ptr{position:fixed;top:0;left:0;right:0;height:0;display:grid;place-items:center;color:var(--muted);font-size:11px;
@@ -108,7 +112,7 @@ footer .src span{white-space:nowrap}
       <div class="mark">⇄</div>
       <div>
         <h1>أسعار العملات</h1>
-        <p class="sub">مصر وليبيا · الرسمي والسوق جنبًا إلى جنب</p>
+        <p class="sub">سوق · جوجل · رسمي — وكل رقم بمصدره</p>
       </div>
     </div>
     <button class="btn" id="refresh" aria-label="تحديث" title="تحديث">
@@ -120,45 +124,49 @@ footer .src span{white-space:nowrap}
   <div class="banner" id="banner"><span id="bannerText"></span><button id="retry">حاول تاني</button></div>
 
   <section class="card" id="hero">
-    <div class="hero-head">
+    <div class="cardhead">
       <span class="pill">دينار ليبي ⇄ جنيه مصري</span>
       <span class="asof">آخر تحديث <b id="asof">—</b></span>
     </div>
-    <div class="pairrow">
-      <div class="tagrow"><span class="tag off">رسمي</span><span class="tagsub" id="offSrc">البنك المركزي</span></div>
-      <div class="grid2">
-        <div class="cell"><div class="big num" id="offLyd">—</div><div class="unit">جنيه لكل 1 دينار</div><div class="dt" id="offLydD"></div></div>
-        <div class="cell"><div class="big num" id="offEgp">—</div><div class="unit">دينار لكل 1 جنيه</div><div class="dt" id="offEgpD"></div></div>
-      </div>
-    </div>
-    <div class="pairrow">
-      <div class="tagrow"><span class="tag mkt">سوق</span><span class="tagsub">متوسط تداول الأفراد بالدولار الرقمي</span></div>
-      <div class="grid2">
-        <div class="cell"><div class="big num" id="mkLyd">—</div><div class="unit">جنيه لكل 1 دينار</div><div class="dt" id="mkLydD"></div></div>
-        <div class="cell"><div class="big num" id="mkEgp">—</div><div class="unit">دينار لكل 1 جنيه</div><div class="dt" id="mkEgpD"></div></div>
-      </div>
+    <div id="heroRows">
+      <div class="pairrow"><div class="skel"></div></div>
     </div>
     <div class="gaps" id="gaps"></div>
   </section>
 
   <section class="card">
-    <div class="seg" role="tablist">
-      <button id="segEgp" role="tab" aria-selected="true">بالجنيه المصري</button>
-      <button id="segLyd" role="tab" aria-selected="false">بالدينار الليبي</button>
+    <div class="cardhead">
+      <h2>أزواج الدولار</h2>
+      <span class="hint">لكل 1 دولار أمريكي</span>
     </div>
     <table>
-      <thead><tr><th>العملة</th><th>رسمي</th><th>سوق</th><th>الفرق</th></tr></thead>
+      <thead><tr><th>الدولة</th><th>سوق</th><th>جوجل</th><th>رسمي</th></tr></thead>
+      <tbody id="pairs"></tbody>
+    </table>
+    <div class="srcnote" id="pairsSrc"></div>
+  </section>
+
+  <section class="card">
+    <div class="cardhead">
+      <h2>كل الدول</h2>
+      <span class="hint">لكل 1 دولار أمريكي</span>
+    </div>
+    <input class="search" id="q" type="search" inputmode="search" autocomplete="off"
+           placeholder="ابحث باسم الدولة: مصر، نيجيريا، السودان…" aria-label="بحث عن دولة">
+    <table>
+      <thead><tr><th>الدولة</th><th>سوق</th><th>جوجل</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
+    <div class="count" id="count"></div>
   </section>
 
   <section class="card note" id="note"></section>
 
   <footer>
     <div class="src">
-      <span>الرسمي: البنك المركزي المصري · مصرف ليبيا المركزي</span>
-      <span>السوق: VitalityNode (P2P) · Binance · Bybit</span>
-      <span>العبور عبر الدولار: ECB · open.er-api</span>
+      <span>سعر السوق: <a href="https://vitalitynode.com/lab/atlas/" target="_blank" rel="noopener">VitalityNode</a> — متوسطات تداول الأفراد بالدولار الرقمي.</span>
+      <span>سعر جوجل (منتصف السوق): <a href="https://open.er-api.com/" target="_blank" rel="noopener">ER-API</a>.</span>
+      <span>الرسمي: البنك المركزي المصري، مصرف ليبيا المركزي، وبنوك مركزية أخرى عبر جداول VitalityNode.</span>
     </div>
     <div id="footnote"></div>
   </footer>
@@ -166,26 +174,19 @@ footer .src span{white-space:nowrap}
 
 <script>
 "use strict";
-var SRC = {
-  cbe:  "https://api.frankfurter.dev/v2/rates?base=USD&providers=cbe&quotes=EGP",
-  cbl:  "https://vitalitynode.com/api/v1/official/rate?base=USD&quote=LYD&source=cbl-ly",
-  ecb:  "https://api.frankfurter.dev/v2/rates?base=USD&quotes=EUR,GBP,TRY",
-  world:"https://open.er-api.com/v6/latest/USD",
-  egSt: "https://vitalitynode.com/api/v1/atlas/countries/EG",
-  lySt: "https://vitalitynode.com/api/v1/atlas/countries/LY"
-};
-var ROWS = [
-  {c:"USD", n:"دولار أمريكي", s:"$",  src:"ecb"},
-  {c:"EUR", n:"يورو",        s:"€",  src:"ecb"},
-  {c:"GBP", n:"جنيه إسترليني",s:"£",  src:"ecb"},
-  {c:"TRY", n:"ليرة تركية",   s:"₺",  src:"ecb"},
-  {c:"SAR", n:"ريال سعودي",   s:"ر.س",src:"world"},
-  {c:"AED", n:"درهم إماراتي", s:"د.إ",src:"world"}
+var AR = {"AE":"الإمارات","AF":"أفغانستان","AG":"أنتيغوا وبربودا","AI":"أنغويلا","AL":"ألبانيا","AM":"أرمينيا","AO":"أنغولا","AR":"الأرجنتين","AT":"النمسا","AU":"أستراليا","AW":"أروبا","AX":"جزر آلاند","AZ":"أذربيجان","BA":"البوسنة والهرسك","BB":"بربادوس","BD":"بنغلاديش","BE":"بلجيكا","BF":"بوركينا فاسو","BG":"بلغاريا","BH":"البحرين","BI":"بوروندي","BJ":"بنين","BM":"برمودا","BN":"بروناي","BO":"بوليفيا","BR":"البرازيل","BS":"الباهاما","BT":"بوتان","BW":"بوتسوانا","BY":"بيلاروسيا","BZ":"بليز","CA":"كندا","CD":"الكونغو الديمقراطية","CF":"أفريقيا الوسطى","CG":"الكونغو","CH":"سويسرا","CI":"ساحل العاج","CL":"تشيلي","CM":"الكاميرون","CN":"الصين","CO":"كولومبيا","CR":"كوستاريكا","CU":"كوبا","CV":"الرأس الأخضر","CW":"كوراساو","CY":"قبرص","CZ":"التشيك","DE":"ألمانيا","DJ":"جيبوتي","DK":"الدنمارك","DM":"دومينيكا","DO":"الدومينيكان","DZ":"الجزائر","EE":"إستونيا","EG":"مصر","ER":"إريتريا","ES":"إسبانيا","ET":"إثيوبيا","FI":"فنلندا","FJ":"فيجي","FK":"جزر فوكلاند","FR":"فرنسا","GA":"الغابون","GB":"المملكة المتحدة","GD":"غرينادا","GE":"جورجيا","GF":"غويانا الفرنسية","GH":"غانا","GI":"جبل طارق","GM":"غامبيا","GN":"غينيا","GP":"غوادلوب","GQ":"غينيا الاستوائية","GR":"اليونان","GT":"غواتيمالا","GW":"غينيا بيساو","GY":"غيانا","HK":"هونغ كونغ","HN":"هندوراس","HR":"كرواتيا","HT":"هايتي","HU":"هنغاريا","ID":"إندونيسيا","IE":"أيرلندا","IL":"إسرائيل","IN":"الهند","IQ":"العراق","IR":"إيران","IS":"آيسلندا","IT":"إيطاليا","JM":"جامايكا","JO":"الأردن","JP":"اليابان","KE":"كينيا","KG":"قيرغيزستان","KH":"كمبوديا","KM":"جزر القمر","KN":"سانت كيتس ونيفيس","KP":"كوريا الشمالية","KR":"كوريا الجنوبية","KW":"الكويت","KY":"جزر كايمان","KZ":"كازاخستان","LA":"لاوس","LB":"لبنان","LC":"سانت لوسيا","LK":"سريلانكا","LR":"ليبيريا","LS":"ليسوتو","LT":"ليتوانيا","LU":"لوكسمبورغ","LV":"لاتفيا","LY":"ليبيا","MA":"المغرب","MD":"مولدوفا","MF":"سان مارتن","MG":"مدغشقر","MK":"مقدونيا الشمالية","ML":"مالي","MM":"ميانمار","MN":"منغوليا","MO":"ماكاو","MQ":"مارتينيك","MR":"موريتانيا","MS":"مونتسرات","MT":"مالطا","MU":"موريشيوس","MV":"المالديف","MW":"مالاوي","MX":"المكسيك","MY":"ماليزيا","MZ":"موزمبيق","NA":"ناميبيا","NC":"كاليدونيا الجديدة","NE":"النيجر","NG":"نيجيريا","NI":"نيكاراغوا","NL":"هولندا","NO":"النرويج","NP":"نيبال","NZ":"نيوزيلندا","OM":"عُمان","PE":"بيرو","PF":"بولينيزيا الفرنسية","PG":"بابوا غينيا الجديدة","PH":"الفلبين","PK":"باكستان","PL":"بولندا","PT":"البرتغال","PY":"باراغواي","QA":"قطر","RE":"ريونيون","RO":"رومانيا","RS":"صربيا","RU":"روسيا","RW":"رواندا","SA":"السعودية","SB":"جزر سليمان","SC":"سيشل","SD":"السودان","SE":"السويد","SG":"سنغافورة","SH":"سانت هيلانة","SI":"سلوفينيا","SK":"سلوفاكيا","SL":"سيراليون","SN":"السنغال","SO":"الصومال","SR":"سورينام","SS":"جنوب السودان","ST":"ساو تومي وبرينسيبي","SX":"سينت مارتن","SY":"سوريا","SZ":"إسواتيني","TD":"تشاد","TG":"توغو","TH":"تايلاند","TJ":"طاجيكستان","TM":"تركمانستان","TN":"تونس","TO":"تونغا","TR":"تركيا","TT":"ترينيداد وتوباغو","TW":"تايوان","TZ":"تنزانيا","UA":"أوكرانيا","UG":"أوغندا","US":"الولايات المتحدة","UY":"أوروغواي","UZ":"أوزبكستان","VC":"سانت فينسنت والغرينادين","VE":"فنزويلا","VN":"فيتنام","VU":"فانواتو","WF":"واليس وفوتونا","WS":"ساموا","YE":"اليمن","YT":"مايوت","ZA":"جنوب أفريقيا","ZM":"زامبيا","ZW":"زيمبابوي","AD":"أندورا","AS":"ساموا الأمريكية","BL":"سان بارتيلمي","BQ":"الجزر الكاريبية الهولندية","CC":"جزر كوكوس","CK":"جزر كوك","CX":"جزيرة كريسماس","EC":"الإكوادور","EH":"الصحراء الغربية","FM":"ميكرونيزيا","FO":"جزر فارو","GG":"غيرنزي","GL":"غرينلاند","GU":"غوام","IM":"جزيرة مان","JE":"جيرزي","KI":"كيريباتي","LI":"ليختنشتاين","MC":"موناكو","ME":"الجبل الأسود","MH":"جزر مارشال","MP":"جزر ماريانا الشمالية","NF":"جزيرة نورفولك","NR":"ناورو","NU":"نيوي","PA":"بنما","PM":"سان بيير وميكلون","PN":"جزر بيتكيرن","PR":"بورتوريكو","PS":"فلسطين","PW":"بالاو","SJ":"سفالبارد ويان ماين","SM":"سان مارينو","SV":"السلفادور","TC":"جزر توركس وكايكوس","TK":"توكيلاو","TL":"تيمور الشرقية","TV":"توفالو","VA":"الفاتيكان","VG":"جزر فيرجن البريطانية","VI":"جزر فيرجن الأمريكية","XK":"كوسوفو"};
+
+var PIN = ["EG","LY","NG","SD"];
+var PAIRS = [
+  {c:"EG", n:"مصر",     unit:"جنيه لكل دولار"},
+  {c:"LY", n:"ليبيا",   unit:"دينار لكل دولار"},
+  {c:"NG", n:"نيجيريا", unit:"نيرة لكل دولار"},
+  {c:"SD", n:"السودان", unit:"جنيه سوداني لكل دولار"}
 ];
 var SOUQ_DATE = "2026-12-06", SOUQ_RANGE = "11.5 إلى 11.7";
-var CACHE_KEY = "eglyd.snap.v1";
-var BASE = "EGP";
-var SNAP = null, SAVED_AT = null, LOADING = false, LAST_ERR = null;
+var CACHE_KEY = "rates.all.v2";
+
+var SNAP = null, SAVED_AT = null, LOADING = false, VIEW = [];
 
 var $ = function(id){ return document.getElementById(id); };
 function num(v){ var n = typeof v === "number" ? v : parseFloat(v); return isFinite(n) && n > 0 ? n : null; }
@@ -193,7 +194,8 @@ function fmt(v, dp){
   if (v === null || v === undefined || !isFinite(v)) return "—";
   return new Intl.NumberFormat("en-US", {minimumFractionDigits:dp, maximumFractionDigits:dp}).format(v);
 }
-function dpFor(v){ var a = Math.abs(v||0); return a >= 10 ? 2 : (a >= 1 ? 3 : 4); }
+function dpFor(v){ var a = Math.abs(v||0); return a >= 1000 ? 0 : (a >= 100 ? 1 : (a >= 10 ? 2 : (a >= 1 ? 3 : 4))); }
+function autofmt(v){ return v === null || v === undefined ? "—" : fmt(v, dpFor(v)); }
 function d10(s){ return s ? String(s).slice(0,10) : null; }
 var dayFmt = new Intl.DateTimeFormat("ar-EG-u-nu-latn", {day:"numeric", month:"long", timeZone:"UTC"});
 function fmtDay(s){ if(!s) return ""; var d = new Date(d10(s) + "T12:00:00Z"); return isNaN(d) ? "" : dayFmt.format(d); }
@@ -211,118 +213,177 @@ function signed(p){ if (p === null) return "—"; var s = (p > 0 ? "+" : "−");
 
 function getJSON(url, ms){
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
-  var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, ms || 13000);
+  var timer = setTimeout(function(){ if (ctrl) ctrl.abort(); }, ms || 15000);
   return fetch(url, {signal: ctrl ? ctrl.signal : undefined, cache: "no-store", headers: {"Accept":"application/json"}})
     .then(function(r){ if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
     .then(function(j){ clearTimeout(timer); return j; }, function(e){ clearTimeout(timer); throw e; });
 }
 
+function urls(){
+  var d = todayIn("Africa/Tripoli");
+  return {
+    gap: "https://vitalitynode.com/api/v1/atlas/map/gap?date=" + d,
+    mid: "https://open.er-api.com/v6/latest/USD",
+    cbe: "https://api.frankfurter.dev/v2/rates?base=USD&providers=cbe&quotes=EGP",
+    cbl: "https://vitalitynode.com/api/v1/official/rate?base=USD&quote=LYD&source=cbl-ly"
+  };
+}
+
 function pick(res){
-  var s = {cross:{}, world:{}, ok:{}, missing:[]};
-  var r = res.cbe;
-  if (r && r[0] && num(r[0].rate)) { s.egpOff = num(r[0].rate); s.egpOffDate = d10(r[0].date); s.ok.egpOff = 1; }
+  var s = {rows:[], byC:{}, mid:{}, missing:[]};
+  var r = res.mid;
+  if (r && r.rates) { s.mid = r.rates; s.midDate = d10(r.time_last_update_utc); }
+  else s.missing.push("سعر جوجل (منتصف السوق)");
+
+  r = res.gap;
+  if (r && r.countries && r.countries.length) {
+    s.gapDate = d10(r.date);
+    r.countries.forEach(function(c){
+      if (c.kind === "uninhabited") return;
+      if (!AR[c.country]) return;
+      var row = {
+        c: c.country, cur: c.currency,
+        mkt: num(c.street && c.street.rate),
+        mktSrc: num(c.street && c.street.sources),
+        off: num(c.official && c.official.rate),
+        offDate: d10(c.official && c.official.rate_date)
+      };
+      if (!row.mkt && !row.off) return;
+      s.rows.push(row); s.byC[row.c] = row;
+    });
+  } else s.missing.push("سعر السوق");
+
+  r = res.cbe;
+  if (r && r[0] && num(r[0].rate)) { s.egpOff = num(r[0].rate); s.egpOffDate = d10(r[0].date); }
   else s.missing.push("سعر البنك المركزي المصري");
 
   r = res.cbl;
   var rr = r && r.result;
-  if (rr && num(rr.rate)) { s.lydOff = num(rr.rate); s.lydOffDate = d10(rr.rate_date || rr.date); s.ok.lydOff = 1; }
-  else s.missing.push("سعر مصرف ليبيا المركزي");
+  if (rr && num(rr.rate)) { s.lydOff = num(rr.rate); s.lydOffDate = d10(rr.rate_date || rr.date); }
 
-  r = res.egSt;
-  if (r && r.street && num(r.street.rate)) { s.egpMkt = num(r.street.rate); s.egpMktDate = d10(r.date); s.ok.egpMkt = 1; }
-  else s.missing.push("سوق الجنيه المصري");
-
-  r = res.lySt;
-  if (r && r.street && num(r.street.rate)) { s.lydMkt = num(r.street.rate); s.lydMktDate = d10(r.date); s.ok.lydMkt = 1; }
-  else s.missing.push("سوق الدينار الليبي");
-
-  r = res.ecb;
-  if (Array.isArray(r)) {
-    r.forEach(function(x){
-      if (x && x.quote && num(x.rate)) { s.world[x.quote] = {v:num(x.rate), d:d10(x.date), src:"ECB"}; }
-    });
-  }
-  r = res.world;
-  if (r && r.rates) {
-    var wd = d10(r.time_last_update_utc);
-    ["EUR","GBP","TRY","SAR","AED"].forEach(function(k){
-      if (!s.world[k] && num(r.rates[k])) s.world[k] = {v:num(r.rates[k]), d:wd, src:"open.er-api"};
-    });
-  }
-  s.world.USD = {v:1, d:null, src:""};
+  if (!s.lydOff && s.byC.LY && s.byC.LY.off) { s.lydOff = s.byC.LY.off; s.lydOffDate = s.byC.LY.offDate; }
+  if (!s.egpOff && s.byC.EG && s.byC.EG.off) { s.egpOff = s.byC.EG.off; s.egpOffDate = s.byC.EG.offDate; }
   return s;
 }
 
-function render(){
+function renderHero(){
   var s = SNAP; if (!s) return;
-  var egpO = s.egpOff, lydO = s.lydOff, egpM = s.egpMkt, lydM = s.lydMkt;
-  var lydPerEgpO = (egpO && lydO) ? lydO / egpO : null;
-  var egpPerLydO = (egpO && lydO) ? egpO / lydO : null;
-  var lydPerEgpM = (egpM && lydM) ? lydM / egpM : null;
-  var egpPerLydM = (egpM && lydM) ? egpM / lydM : null;
+  var eg = s.byC.EG || {}, ly = s.byC.LY || {};
+  var egpM = eg.mkt, lydM = ly.mkt, egpO = s.egpOff, lydO = s.lydOff;
+  var egpMid = num(s.mid.EGP), lydMid = num(s.mid.LYD);
+  var mktD = s.gapDate, midD = s.midDate;
 
-  $("offLyd").textContent = egpPerLydO ? fmt(egpPerLydO, 3) : "—";
-  $("offEgp").textContent = lydPerEgpO ? fmt(lydPerEgpO, 4) : "—";
-  $("mkLyd").textContent  = egpPerLydM ? fmt(egpPerLydM, 3) : "—";
-  $("mkEgp").textContent  = lydPerEgpM ? fmt(lydPerEgpM, 4) : "—";
+  function row(kind, cls, label, sub, a, b, dtA, dtB, tzA, tzB, unitA, unitB){
+    var aTxt = a ? fmt(a, dpFor(a)) : "—";
+    var bTxt = b ? fmt(b, 4) : "—";
+    return '<div class="pairrow">' +
+      '<div class="tagrow"><span class="tag ' + cls + '">' + label + '</span><span class="tagsub">' + sub + '</span></div>' +
+      '<div class="grid2">' +
+        '<div class="cell"><div class="big num">' + aTxt + '</div><div class="unit">' + unitA + '</div>' +
+          '<div class="dt' + (stale(dtA, tzA) ? " stale" : "") + '">' + (fmtDay(dtA) || "—") + '</div></div>' +
+        '<div class="cell"><div class="big num">' + bTxt + '</div><div class="unit">' + unitB + '</div>' +
+          '<div class="dt' + (stale(dtB, tzB) ? " stale" : "") + '">' + (fmtDay(dtB) || "—") + '</div></div>' +
+      '</div></div>';
+  }
 
-  $("offLydD").textContent = "مصرف ليبيا · " + (fmtDay(s.lydOffDate) || "—");
-  $("offEgpD").textContent = "البنك المركزي المصري · " + (fmtDay(s.egpOffDate) || "—");
-  $("mkLydD").textContent  = "سوق ليبيا · " + (fmtDay(s.lydMktDate) || "—");
-  $("mkEgpD").textContent  = "سوق مصر · " + (fmtDay(s.egpMktDate) || "—");
-  $("offLydD").className = "dt" + (stale(s.lydOffDate,"Africa/Tripoli") ? " stale" : "");
-  $("offEgpD").className = "dt" + (stale(s.egpOffDate,"Africa/Cairo") ? " stale" : "");
-  $("mkLydD").className  = "dt" + (stale(s.lydMktDate,"Africa/Tripoli") ? " stale" : "");
-  $("mkEgpD").className  = "dt" + (stale(s.egpMktDate,"Africa/Cairo") ? " stale" : "");
+  var html = "";
+  html += row("mkt", "mkt", "سعر السوق", "متوسط تداول الأفراد · " + (eg.mktSrc ? eg.mktSrc + " مصدر لمصر" : "VitalityNode"),
+    (egpM && lydM) ? egpM / lydM : null, (egpM && lydM) ? lydM / egpM : null, mktD, mktD, "Africa/Cairo", "Africa/Tripoli",
+    "جنيه لكل 1 دينار", "دينار لكل 1 جنيه");
+  html += row("mid", "mid", "سعر جوجل", "منتصف السوق بين البنوك · ER-API",
+    (egpMid && lydMid) ? egpMid / lydMid : null, (egpMid && lydMid) ? lydMid / egpMid : null, midD, midD, "UTC", "UTC",
+    "جنيه لكل 1 دينار", "دينار لكل 1 جنيه");
+  html += row("off", "off", "سعر رسمي", "مصرف ليبيا المركزي ÷ البنك المركزي المصري",
+    (egpO && lydO) ? egpO / lydO : null, (egpO && lydO) ? lydO / egpO : null, s.egpOffDate, s.lydOffDate, "Africa/Cairo", "Africa/Tripoli",
+    "جنيه لكل 1 دينار", "دينار لكل 1 جنيه");
+  $("heroRows").innerHTML = html;
 
-  var gD = gapPct(egpPerLydM, egpPerLydO), gE = gapPct(lydPerEgpM, lydPerEgpO);
   var g = [];
-  if (gD !== null) g.push('<span class="gapbadge ' + (gD < 0 ? "ok" : "") + '">الدينار بالسوق ' + (gD < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gD),1) + "٪ من الرسمي</span>");
-  if (gE !== null) g.push('<span class="gapbadge ' + (gE < 0 ? "ok" : "") + '">الجنيه بالسوق ' + (gE < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gE),1) + "٪ من الرسمي</span>");
+  var gm = gapPct((egpM && lydM) ? egpM / lydM : null, (egpO && lydO) ? egpO / lydO : null);
+  var gj = gapPct((egpM && lydM) ? egpM / lydM : null, (egpMid && lydMid) ? egpMid / lydMid : null);
+  if (gm !== null) g.push('<span class="gapbadge ' + (gm < 0 ? "ok" : "") + '">السوق ' + (gm < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gm),1) + "٪ من الرسمي</span>");
+  if (gj !== null) g.push('<span class="gapbadge ' + (gj < 0 ? "ok" : "") + '">السوق ' + (gj < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gj),1) + "٪ من جوجل</span>");
   $("gaps").innerHTML = g.join("");
+}
 
-  var asof = SAVED_AT ? clockNow() : "—";
-  $("asof").textContent = asof;
+function renderPairs(){
+  var s = SNAP; if (!s) return;
+  var out = [];
+  PAIRS.forEach(function(p){
+    var r = s.byC[p.c] || {};
+    var mid = num(s.mid[r.cur]);
+    var off = (p.c === "EG") ? s.egpOff : (p.c === "LY" ? s.lydOff : r.off);
+    out.push('<tr>' +
+      '<td><div class="nm">' + p.n + '</div><div class="d">' + p.unit + '</div></td>' +
+      '<td><div class="v">' + autofmt(r.mkt) + '</div>' + (r.mkt ? '' : '<div class="chip no">لا سعر سوق</div>') + '</td>' +
+      '<td><div class="v mid">' + autofmt(mid) + '</div></td>' +
+      '<td><div class="v">' + (off ? autofmt(off) : '—') + '</div>' + (off ? '' : '<div class="chip no">غير متاح</div>') + '</td>' +
+    '</tr>');
+  });
+  $("pairs").innerHTML = out.join("");
+  $("pairsSrc").textContent = "السوق بتاريخ " + (fmtDay(s.gapDate) || "—") + " · جوجل بتاريخ " + (fmtDay(s.midDate) || "—");
+}
 
-  renderTable();
-
-  var n = [];
-  var age = Math.floor((Date.now() - Date.parse(SOUQ_DATE + "T12:00:00Z")) / 86400000);
-  var ageTxt = age <= 0 ? "اليوم" : (age === 1 ? "من يوم" : "من " + age + " أيام");
-  var old = age > 3;
-  n.push('<div class="row"><span class="dot"></span><div><b>ملاحظة مرجعية، ليست سعرًا حيًا (كُتبت ' + fmtDay(SOUQ_DATE) + '، ' + ageTxt + '):</b> الدولار النقدي في سوق المشير نحو ' + SOUQ_RANGE + ' د.ل، أي أقل بنحو 4٪ من متوسط تداول الأفراد المعروض أعلاه.' + (old ? ' <b style="color:var(--warn)">هذه الملاحظة قديمة وقد تكون تغيّرت، لا تعتمد عليها.</b>' : '') + ' الرقم الأساسي هو المتوسط، والنقدي يختلف بحسب الصرّاف.</div></div>');
-  n.push('<div class="row"><span class="dot"></span><div>البنوك المركزية تنشر أيام العمل فقط. إذا صادف اليوم عطلة، فالأرقام الرسمية هي آخر ما نُشر ويظهر تاريخها بجانبها.</div></div>');
-  $("note").innerHTML = n.join("");
-  $("footnote").textContent = "الفارق محسوب على نفس اتجاه السعر؛ النسبتان تقيسان الفرق نفسه من جهتين مختلفتين. أسعار بقية العملات محسوبة عبر الدولار.";
+function sortedRows(){
+  var s = SNAP; if (!s) return [];
+  var arr = s.rows.slice();
+  arr.sort(function(a, b){
+    var pa = PIN.indexOf(a.c), pb = PIN.indexOf(b.c);
+    if (pa >= 0 || pb >= 0) {
+      if (pa < 0) return 1; if (pb < 0) return -1; return pa - pb;
+    }
+    var ka = a.mkt ? 0 : 1, kb = b.mkt ? 0 : 1;
+    if (ka !== kb) return ka - kb;
+    return AR[a.c].localeCompare(AR[b.c], "ar");
+  });
+  return arr;
 }
 
 function renderTable(){
   var s = SNAP; if (!s) return;
-  var baseOff = BASE === "EGP" ? s.egpOff : s.lydOff;
-  var baseMkt = BASE === "EGP" ? s.egpMkt : s.lydMkt;
+  var q = ($("q").value || "").trim();
+  var rows = VIEW;
+  if (q) rows = rows.filter(function(r){ return AR[r.c].indexOf(q) >= 0 || (r.cur && r.cur.indexOf(q.toUpperCase()) === 0); });
   var out = [];
-  ROWS.forEach(function(row){
-    var w = s.world[row.c];
-    var cPerUsd = w ? w.v : null;
-    var off = (baseOff && cPerUsd) ? baseOff / cPerUsd : null;
-    var mkt = (baseMkt && cPerUsd) ? baseMkt / cPerUsd : null;
-    var g = gapPct(mkt, off);
-    var offDate = BASE === "EGP" ? s.egpOffDate : s.lydOffDate;
-    var mktDate = BASE === "EGP" ? s.egpMktDate : s.lydMktDate;
-    var cls = g === null ? "" : (g > 0 ? "up" : "down");
-    out.push(
-      '<tr>' +
-        '<td><div class="cur"><span class="sym">' + row.s + '</span><span><span class="nm">' + row.n + '</span>' +
-          '</span></div></td>' +
-        '<td><div class="v num">' + (off ? fmt(off, dpFor(off)) : "—") + '</div>' +
-          '<div class="d' + (stale(offDate, BASE === "EGP" ? "Africa/Cairo" : "Africa/Tripoli") ? " stale" : "") + '">' + (fmtDay(offDate) || "—") + '</div></td>' +
-        '<td><div class="v num">' + (mkt ? fmt(mkt, dpFor(mkt)) : "—") + '</div>' +
-          '<div class="d' + (stale(mktDate, BASE === "EGP" ? "Africa/Cairo" : "Africa/Tripoli") ? " stale" : "") + '">' + (fmtDay(mktDate) || "—") + '</div></td>' +
-        '<td><span class="gp ' + cls + '">' + signed(g) + '</span></td>' +
-      '</tr>'
-    );
+  rows.forEach(function(r){
+    var mid = num(s.mid[r.cur]);
+    var shown = r.mkt || r.off;
+    var chip = r.mkt ? '' : (r.off ? '<div class="chip off">رسمي فقط</div>' : '<div class="chip no">بدون سعر</div>');
+    out.push('<tr>' +
+      '<td><div class="nm">' + AR[r.c] + '</div></td>' +
+      '<td><div class="v">' + autofmt(shown) + '</div>' + chip + '</td>' +
+      '<td><div class="v mid">' + autofmt(mid) + '</div></td>' +
+    '</tr>');
   });
-  $("tbody").innerHTML = out.join("");
+  $("tbody").innerHTML = out.join("") || '<tr><td colspan="3" style="text-align:center;color:var(--muted);font-size:12px;padding:16px 0">مفيش دولة بالاسم ده</td></tr>';
+  var withMkt = 0;
+  rows.forEach(function(r){ if (r.mkt) withMkt++; });
+  $("count").textContent = "بيظهر " + rows.length + " دولة · منها " + withMkt + " بسعر سوق حقيقي، والباقي سعر رسمي مكتوب عليه.";
+}
+
+function renderNotes(){
+  var s = SNAP;
+  var age = Math.floor((Date.now() - Date.parse(SOUQ_DATE + "T12:00:00Z")) / 86400000);
+  var ageTxt = age <= 0 ? "اليوم" : (age === 1 ? "من يوم" : "من " + age + " أيام");
+  var old = age > 3;
+  var n = [];
+  n.push('<div class="row"><span class="dot"></span><div><b>سعر السوق</b> = متوسط تداول الأفراد بالدولار الرقمي (VitalityNode). ده مش سعر الصرافة النقدي، وبيختلف عنه.</div></div>');
+  n.push('<div class="row"><span class="dot b"></span><div><b>سعر جوجل</b> = سعر منتصف السوق بين البنوك (ER-API). ده نفس نوع الرقم اللي بتعرضه جوجل في محوّل العملات، ومش سعر بنك مركزي.</div></div>');
+  n.push('<div class="row"><span class="dot g"></span><div><b>السعر الرسمي</b> = جدول البنك المركزي للبلد. لو الدولة ملهاش سعر سوق موثوق، بيظهر الرسمي مكانه ومكتوب عليه «رسمي فقط» — مفيش رقم سوق مخترع.</div></div>');
+  n.push('<div class="row"><span class="dot"></span><div><b>ملاحظة مرجعية، ليست سعرًا حيًا (كُتبت ' + fmtDay(SOUQ_DATE) + '، ' + ageTxt + '):</b> الدولار النقدي في سوق المشير بليبيا كان نحو ' + SOUQ_RANGE + ' د.ل، أي أقل بنحو 4٪ من متوسط تداول الأفراد المعروض فوق.' + (old ? ' <b style="color:var(--warn)">الملاحظة قديمة، لا تعتمد عليها.</b>' : '') + '</div></div>');
+  n.push('<div class="row"><span class="dot"></span><div>البنوك المركزية بتنشر أيام العمل بس. لو النهاردة عطلة، الرقم الرسمي هو آخر ما نُشر وتاريخه مكتوب تحته.</div></div>');
+  $("note").innerHTML = n.join("");
+  $("footnote").textContent = "كل الأرقام لكل 1 دولار أمريكي. الأزواج المحسوبة (زي الدينار مقابل الجنيه) محسوبة بقسمة السعرين من نفس المصدر ونفس اليوم.";
+}
+
+function render(){
+  if (!SNAP) return;
+  $("asof").textContent = SAVED_AT ? clockNow() : "—";
+  renderHero();
+  renderPairs();
+  VIEW = sortedRows();
+  renderTable();
+  renderNotes();
 }
 
 function setBanner(msg, show){
@@ -336,9 +397,10 @@ function load(){
   LOADING = true;
   document.body.classList.add("loading");
   $("refresh").classList.add("spin");
-  var keys = Object.keys(SRC);
+  var U = urls();
+  var keys = Object.keys(U);
   var jobs = keys.map(function(k){
-    return getJSON(SRC[k]).then(function(v){ return {k:k, v:v}; }, function(e){ return {k:k, e:e}; });
+    return getJSON(U[k]).then(function(v){ return {k:k, v:v}; }, function(e){ return {k:k, e:e}; });
   });
   Promise.all(jobs).then(function(list){
     var res = {}, failed = [];
@@ -347,12 +409,12 @@ function load(){
       else res[item.k] = item.v;
     });
     var snap = pick(res);
-    var hasCross = snap.egpOff && snap.lydOff && snap.egpMkt && snap.lydMkt;
-    if (hasCross) {
+    var good = snap.rows.length > 20 && Object.keys(snap.mid).length > 20;
+    if (good) {
       SNAP = snap; SAVED_AT = Date.now();
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({snap:snap, at:SAVED_AT})); } catch(e){}
       setBanner("", false);
-      if (failed.length) setBanner("تعذّر تحديث " + snap.missing.join(" و") + ". باقي الأسعار محدّثة.", true);
+      if (snap.missing.length) setBanner("تعذّر تحديث " + snap.missing.join(" و") + ". باقي الأسعار محدّثة.", true);
     } else if (SNAP) {
       setBanner("تعذّر التحديث الآن. الأرقام المعروضة محفوظة من آخر تحديث ناجح.", true);
     } else {
@@ -372,7 +434,7 @@ function boot(){
     var raw = localStorage.getItem(CACHE_KEY);
     if (raw) {
       var o = JSON.parse(raw);
-      if (o && o.snap && o.snap.egpOff) { SNAP = o.snap; SAVED_AT = o.at; render(); }
+      if (o && o.snap && o.snap.rows && o.snap.rows.length) { SNAP = o.snap; SAVED_AT = o.at; render(); }
     }
   } catch(e){}
   load();
@@ -380,8 +442,7 @@ function boot(){
 
 $("refresh").addEventListener("click", load);
 $("retry").addEventListener("click", load);
-$("segEgp").addEventListener("click", function(){ BASE = "EGP"; this.setAttribute("aria-selected","true"); $("segLyd").setAttribute("aria-selected","false"); renderTable(); });
-$("segLyd").addEventListener("click", function(){ BASE = "LYD"; this.setAttribute("aria-selected","true"); $("segEgp").setAttribute("aria-selected","false"); renderTable(); });
+$("q").addEventListener("input", renderTable);
 
 var tStart = null;
 window.addEventListener("touchstart", function(e){ if (window.scrollY <= 0 && e.touches.length === 1) tStart = e.touches[0].clientY; }, {passive:true});
