@@ -140,7 +140,7 @@ td.star, th.star{width:26px;padding-left:0;text-align:left}
 .sheet-wrap.open{display:block}
 .sheet-back{position:absolute;inset:0;background:rgba(6,20,17,.45);opacity:0;transition:opacity .2s}
 .sheet-wrap.open .sheet-back{opacity:1}
-.sheet{position:absolute;left:0;right:0;bottom:0;max-height:80vh;display:flex;flex-direction:column;
+.sheet{position:absolute;left:0;right:0;bottom:0;height:78vh;max-height:80vh;display:flex;flex-direction:column;
   background:var(--card);border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -12px rgba(0,0,0,.35);
   transform:translateY(100%);transition:transform .24s ease}
 .sheet-wrap.open .sheet{transform:translateY(0)}
@@ -149,8 +149,9 @@ td.star, th.star{width:26px;padding-left:0;text-align:left}
 .sheet-q{flex:1;min-width:0;padding:11px 13px;border-radius:12px;border:1px solid var(--line);background:var(--bg);
   color:var(--ink);font:inherit;font-size:16px;font-weight:600}
 .sheet-q:focus{outline:none;border-color:var(--accent)}
+.sheet-q::-webkit-search-cancel-button,.sheet-q::-webkit-search-decoration{-webkit-appearance:none;appearance:none}
 .sheet-x{border:0;background:transparent;color:var(--faint);font-size:16px;cursor:pointer;padding:6px;flex:0 0 auto}
-.sheet-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 6px 18px;flex:1 1 auto}
+.sheet-list{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 6px calc(18px + env(safe-area-inset-bottom));flex:1 1 auto;overscroll-behavior:contain}
 .pickrow{display:flex;flex-direction:column;gap:1px;width:100%;text-align:right;border:0;background:transparent;
   color:var(--ink);font:inherit;padding:11px 12px;border-radius:12px;cursor:pointer;position:relative}
 .pickrow:active{background:var(--accent-soft)}
