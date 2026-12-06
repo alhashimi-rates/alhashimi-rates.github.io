@@ -347,7 +347,7 @@ function renderHero(){
   var g = [];
   if (gm !== null) g.push('<b>السوق ' + (gm < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gm),1) + '٪ من الرسمي</b>');
   if (gj !== null) g.push('و' + (gj < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gj),1) + '٪ من جوجل');
-  $("gaps").innerHTML = g.length ? g.join('<span>·</span>') : "";
+  $("gaps").innerHTML = g.length ? g.join('<span> · </span>') : "";
 }
 
 function renderPairs(){
