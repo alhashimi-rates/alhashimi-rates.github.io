@@ -15,12 +15,17 @@
   --shadow:0 1px 2px rgba(9,32,28,.05),0 10px 28px -12px rgba(9,32,28,.18);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --bg:#0b1512; --card:#121e1b; --ink:#eef4f2; --ink-2:#cfe0db; --muted:#93a8a2; --faint:#7b8f8a; --line:#22302c;
+  :root:not([data-theme="light"]){ --bg:#0b1512; --card:#121e1b; --ink:#eef4f2; --ink-2:#cfe0db; --muted:#93a8a2; --faint:#7b8f8a; --line:#22302c;
     --accent:#4fd1b5; --accent-soft:#14302a;
     --market:#e3b464; --market-soft:#2a2317;
     --mid:#8db4f0; --mid-soft:#16233a;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6); }
 }
+:root[data-theme="dark"]{ --bg:#0b1512; --card:#121e1b; --ink:#eef4f2; --ink-2:#cfe0db; --muted:#93a8a2; --faint:#7b8f8a; --line:#22302c;
+    --accent:#4fd1b5; --accent-soft:#14302a;
+    --market:#e3b464; --market-soft:#2a2317;
+    --mid:#8db4f0; --mid-soft:#16233a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6); }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
@@ -75,6 +80,38 @@ h1{font-size:15.5px;margin:0;font-weight:700;letter-spacing:-.1px;line-height:1.
 .gaps{margin-top:15px;font-size:11px;color:var(--muted);line-height:1.7}
 .gaps b{font-weight:700;color:var(--market)}
 .gaps span{color:var(--faint);padding:0 5px}
+
+
+/* ---------- header buttons ---------- */
+.hbtns{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+.btn{width:34px;height:34px;border-radius:11px}
+/* ---------- converter ---------- */
+.conv-lbl{font-size:10.5px;color:var(--faint);font-weight:600;margin-bottom:6px}
+.conv-inline{display:flex;gap:8px;align-items:center}
+.conv-inline input{width:104px;flex:0 0 auto;padding:10px 11px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center}
+.conv-inline input:focus{outline:none;border-color:var(--accent)}
+.conv-inline select{flex:1;min-width:0;padding:10px 11px;border-radius:11px;border:1px solid var(--line);
+  background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:600;appearance:none}
+.conv-inline select:focus{outline:none;border-color:var(--accent)}
+.conv-out{flex:1;min-width:0;padding:8px 11px;border-radius:11px;background:var(--accent-soft);color:var(--accent);
+  font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swapbtn{display:block;margin:8px auto;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:var(--card);color:var(--muted);font-size:15px;line-height:1;cursor:pointer;transition:transform .15s}
+.swapbtn:active{transform:scale(.92) rotate(180deg)}
+.conv-src{font-size:10.5px;color:var(--faint);margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);line-height:1.6}
+/* ---------- share ---------- */
+.sharebtn{border:0;background:transparent;color:var(--faint);font-size:15px;cursor:pointer;padding:2px 4px;line-height:1}
+.sharebtn:active{transform:scale(.92)}
+.hero-top .r{display:flex;align-items:center;gap:8px}
+/* ---------- stars ---------- */
+td.star, th.star{width:26px;padding-left:0;text-align:left}
+.star-btn{border:0;background:transparent;color:var(--line);font-size:15px;line-height:1;cursor:pointer;padding:2px}
+.star-btn.on{color:var(--market)}
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;background:var(--ink);color:var(--bg);
+  font-size:12px;font-weight:600;padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .2s;z-index:20;pointer-events:none}
+.toast.show{opacity:.94}
 
 /* ---------- about ---------- */
 .about{padding:0;overflow:hidden}
@@ -163,10 +200,16 @@ footer{padding:2px 4px 0}
         <p class="sub">سوق · جوجل · رسمي — وكل رقم بمصدره</p>
       </div>
     </div>
-    <button class="btn" id="refresh" aria-label="تحديث" title="تحديث">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-           stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-    </button>
+    <div class="hbtns">
+      <button class="btn" id="theme" aria-label="الوضع الليلي" title="الوضع الليلي">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="btn" id="refresh" aria-label="تحديث" title="تحديث">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+    </div>
   </header>
 
   <div class="banner" id="banner"><span id="bannerText"></span><button id="retry">حاول تاني</button></div>
@@ -174,10 +217,38 @@ footer{padding:2px 4px 0}
   <section class="card" id="hero">
     <div class="hero-top">
       <span class="pill">دينار ليبي ⇄ جنيه مصري</span>
-      <span class="asof">آخر تحديث <b id="asof">—</b></span>
+      <span class="r">
+        <button class="sharebtn" id="share" aria-label="مشاركة السعر" title="مشاركة السعر">↗</button>
+        <span class="asof">آخر تحديث <b id="asof">—</b></span>
+      </span>
     </div>
     <div id="heroRows"><div class="skel"></div></div>
     <div class="gaps" id="gaps"></div>
+  </section>
+
+  <section class="card" id="conv">
+    <div class="card-h">
+      <h2>محوّل فوري</h2>
+      <span class="hint">من نفس أسعار الصفحة</span>
+    </div>
+    <div class="conv-grid">
+      <div class="conv-cell">
+        <div class="conv-lbl">المبلغ</div>
+        <div class="conv-inline">
+          <input id="amt" type="number" inputmode="decimal" step="any" min="0" value="1" aria-label="المبلغ">
+          <select id="from" aria-label="من عملة"></select>
+        </div>
+      </div>
+      <button class="swapbtn" id="swap" aria-label="عكس العملتين" title="عكس">⇅</button>
+      <div class="conv-cell">
+        <div class="conv-lbl">النتيجة</div>
+        <div class="conv-inline">
+          <div class="conv-out" id="out">—</div>
+          <select id="to" aria-label="إلى عملة"></select>
+        </div>
+      </div>
+      <div class="conv-src" id="convSrc">—</div>
+    </div>
   </section>
 
   <section class="card about">
@@ -224,7 +295,7 @@ footer{padding:2px 4px 0}
     <input class="search" id="q" type="search" inputmode="search" autocomplete="off"
            placeholder="ابحث باسم الدولة: مصر، نيجيريا، السودان…" aria-label="بحث عن دولة">
     <table>
-      <thead class="sticky"><tr><th>الدولة</th><th>سوق</th><th>جوجل</th></tr></thead>
+      <thead class="sticky"><tr><th>الدولة</th><th>سوق</th><th>جوجل</th><th class="star"></th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
     <div class="count" id="count"></div>
@@ -414,7 +485,7 @@ function sortedRows(){
   var s = SNAP; if (!s) return [];
   var arr = s.rows.slice();
   arr.sort(function(a, b){
-    var pa = PIN.indexOf(a.c), pb = PIN.indexOf(b.c);
+    var pa = FAV.indexOf(a.c), pb = FAV.indexOf(b.c);
     if (pa >= 0 || pb >= 0) {
       if (pa < 0) return 1; if (pb < 0) return -1; return pa - pb;
     }
@@ -439,6 +510,7 @@ function renderTable(){
       '<td><div class="nm">' + AR[r.c] + '</div></td>' +
       '<td><div class="v' + (r.mkt ? '' : ' na') + '">' + autofmt(shown) + '</div>' + chip + '</td>' +
       '<td><div class="v mid">' + autofmt(mid) + '</div></td>' +
+      '<td class="star"><button class="star-btn' + (FAV.indexOf(r.c) >= 0 ? ' on' : '') + '" data-c="' + r.c + '" aria-label="مفضلة">&#9733;</button></td>' +
     '</tr>');
   });
   $("tbody").innerHTML = out.join("") || '<tr><td colspan="3" style="text-align:center;color:var(--faint);font-size:12px;padding:20px 0">مفيش دولة بالاسم ده</td></tr>';
@@ -461,6 +533,122 @@ function renderNotes(){
   $("footnote").textContent = "كل الأرقام لكل 1 دولار أمريكي. الأزواج المحسوبة (زي الدينار مقابل الجنيه) محسوبة بقسمة السعرين من نفس المصدر ونفس اليوم.";
 }
 
+/* ---------------- favourites ---------------- */
+var FAV_KEY = "rates.fav.v1";
+function loadFav(){
+  try { var a = JSON.parse(localStorage.getItem(FAV_KEY)); if (Array.isArray(a)) return a; } catch(e){}
+  return ["EG","LY"];
+}
+var FAV = loadFav();
+function saveFav(){ try { localStorage.setItem(FAV_KEY, JSON.stringify(FAV)); } catch(e){} }
+function toggleFav(c){
+  var i = FAV.indexOf(c);
+  if (i >= 0) FAV.splice(i,1); else FAV.unshift(c);
+  saveFav(); VIEW = sortedRows(); renderTable(); fillSelects();
+}
+
+/* ---------------- converter ---------------- */
+function rateFor(c){
+  if (c === "USD") return {v:1, kind:"mkt", d:null};
+  var r = SNAP.byC[c]; if (!r) return null;
+  if (r.mkt) return {v:r.mkt, kind:"mkt", d:SNAP.gapDate};
+  if (r.off) return {v:r.off, kind:"off", d:r.offDate};
+  return null;
+}
+function fillSelects(){
+  if (!SNAP) return;
+  var list = [{c:"USD", n:"دولار أمريكي"}];
+  SNAP.rows.forEach(function(r){ list.push({c:r.c, n:AR[r.c]}); });
+  list.sort(function(a,b){
+    if (a.c === "USD") return -1;
+    if (b.c === "USD") return 1;
+    var fa = FAV.indexOf(a.c), fb = FAV.indexOf(b.c);
+    if (fa >= 0 || fb >= 0) { if (fa < 0) return 1; if (fb < 0) return -1; return fa - fb; }
+    return a.n.localeCompare(b.n, "ar");
+  });
+  ["from","to"].forEach(function(id){
+    var sel = $(id), cur = sel.value;
+    sel.innerHTML = list.map(function(o){ return '<option value="' + o.c + '">' + o.n + '</option>'; }).join("");
+    if (cur) sel.value = cur;
+  });
+  if (!$("from").value) $("from").value = "USD";
+  if (!$("to").value) $("to").value = "EGP";
+}
+function convert(){
+  if (!SNAP) return;
+  var amt = parseFloat(($("amt").value || "").replace(",", "."));
+  var f = $("from").value, t = $("to").value;
+  var rf = rateFor(f), rt = rateFor(t);
+  if (!isFinite(amt) || amt < 0 || !rf || !rt) { $("out").textContent = "—"; $("convSrc").textContent = "—"; return; }
+  var v = amt * rt.v / rf.v;
+  $("out").textContent = fmt(v, dpFor(v));
+  var offNames = [];
+  if (rf.kind === "off") offNames.push(AR[f]);
+  if (rt.kind === "off") offNames.push(AR[t]);
+  var d = (rf.kind === "off" && rf.d) ? rf.d : rt.d;
+  var txt;
+  if (offNames.length) {
+    txt = "الحساب بالسعر الرسمي — " + offNames.join(" و") + " ملهاش سعر سوق موثوق · " + (fmtDay(d) || "—");
+  } else {
+    txt = "الحساب بسعر السوق · " + (fmtDay(d) || "—");
+  }
+  $("convSrc").textContent = txt;
+}
+
+/* ---------------- share ---------------- */
+function shareText(){
+  var s = SNAP; if (!s) return "";
+  var eg = s.byC.EG || {}, ly = s.byC.LY || {};
+  var pM = (eg.mkt && ly.mkt) ? eg.mkt / ly.mkt : null;
+  var pG = (num(s.mid.EGP) && num(s.mid.LYD)) ? num(s.mid.EGP) / num(s.mid.LYD) : null;
+  var pO = (s.egpOff && s.lydOff) ? s.egpOff / s.lydOff : null;
+  var L = ["دينار ليبي \u21c4 جنيه مصري — هاشم لمعرفة أسعار العملات"];
+  if (pM) L.push("سعر السوق: " + fmt(pM,3) + " جنيه لكل دينار (" + (fmtDay(s.gapDate) || "") + ")");
+  if (pG) L.push("سعر جوجل: " + fmt(pG,3) + " جنيه لكل دينار");
+  if (pO) L.push("السعر الرسمي: " + fmt(pO,3) + " جنيه لكل دينار");
+  L.push("https://alhashimi-rates.github.io/");
+  return L.join("\n");
+}
+function toast(msg){
+  var t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(function(){ t.className = "toast show"; }, 20);
+  setTimeout(function(){ t.className = "toast"; setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 250); }, 2200);
+}
+function doShare(){
+  var txt = shareText(); if (!txt) return;
+  if (navigator.share) {
+    navigator.share({text: txt, url: "https://alhashimi-rates.github.io/"}).catch(function(){});
+  } else if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(function(){ toast("تم نسخ السعر"); }, function(){ toast("تعذّر النسخ"); });
+  }
+}
+
+/* ---------------- theme ---------------- */
+var THEME_KEY = "rates.theme.v1";
+function applyTheme(t){
+  document.documentElement.setAttribute("data-theme", t);
+  var b = $("theme");
+  if (b) { b.setAttribute("aria-label", t === "dark" ? "الوضع النهاري" : "الوضع الليلي");
+           b.setAttribute("title", t === "dark" ? "الوضع النهاري" : "الوضع الليلي"); }
+  var m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute("content", t === "dark" ? "#0b1512" : "#0d3b34");
+}
+function initTheme(){
+  var t = null;
+  try { t = localStorage.getItem(THEME_KEY); } catch(e){}
+  if (t !== "dark" && t !== "light") {
+    t = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+  }
+  applyTheme(t);
+}
+function toggleTheme(){
+  var cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  var next = cur === "dark" ? "light" : "dark";
+  try { localStorage.setItem(THEME_KEY, next); } catch(e){}
+  applyTheme(next);
+}
+
 function render(){
   if (!SNAP) return;
   $("asof").textContent = SAVED_AT ? clockNow() : "—";
@@ -469,6 +657,8 @@ function render(){
   VIEW = sortedRows();
   renderTable();
   renderNotes();
+  fillSelects();
+  convert();
 }
 
 function setBanner(msg, show){
@@ -515,6 +705,7 @@ function load(){
 }
 
 function boot(){
+  initTheme();
   try {
     var raw = localStorage.getItem(CACHE_KEY);
     if (raw) {
@@ -528,6 +719,25 @@ function boot(){
 $("refresh").addEventListener("click", load);
 $("retry").addEventListener("click", load);
 $("q").addEventListener("input", renderTable);
+$("theme").addEventListener("click", toggleTheme);
+$("share").addEventListener("click", doShare);
+$("amt").addEventListener("input", convert);
+$("from").addEventListener("change", convert);
+$("to").addEventListener("change", convert);
+$("swap").addEventListener("click", function(){
+  var a = $("from").value; $("from").value = $("to").value; $("to").value = a; convert();
+});
+$("tbody").addEventListener("click", function(e){
+  var b = e.target.closest ? e.target.closest(".star-btn") : null;
+  if (b) { e.preventDefault(); toggleFav(b.getAttribute("data-c")); }
+});
+
+/* auto refresh: every 5 minutes, paused while the tab is hidden */
+var AUTO_MS = 5 * 60 * 1000;
+setInterval(function(){ if (!document.hidden) load(); }, AUTO_MS);
+document.addEventListener("visibilitychange", function(){
+  if (!document.hidden && (!SAVED_AT || Date.now() - SAVED_AT > AUTO_MS)) load();
+});
 
 var tStart = null;
 window.addEventListener("touchstart", function(e){ if (window.scrollY <= 0 && e.touches.length === 1) tStart = e.touches[0].clientY; }, {passive:true});
