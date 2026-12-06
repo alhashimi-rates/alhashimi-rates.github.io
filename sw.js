@@ -1,5 +1,5 @@
-/* هاشم لمعرفة أسعار العملات — shell cache */
-var CACHE = "hashim-rates-v1";
+/* هاشم لمعرفة أسعار العملات — shell cache (network-first for the page) */
+var CACHE = "hashim-rates-v2";
 var SHELL = ["./", "./index.html", "./icon.svg", "./icon-192.png", "./favicon-32.png", "./manifest.webmanifest"];
 
 self.addEventListener("install", function(e){
@@ -16,6 +16,21 @@ self.addEventListener("fetch", function(e){
   if (e.request.method !== "GET") return;
   var u = new URL(e.request.url);
   if (u.origin !== self.location.origin) return;   /* never touch the rate APIs */
+
+  var isPage = e.request.mode === "navigate" || u.pathname === "/" || u.pathname.slice(-11) === "/index.html";
+  if (isPage) {
+    e.respondWith(
+      fetch(e.request).then(function(res){
+        var copy = res.clone();
+        caches.open(CACHE).then(function(c){ c.put(e.request, copy); });
+        return res;
+      }).catch(function(){
+        return caches.match(e.request).then(function(hit){ return hit || caches.match("./index.html"); });
+      })
+    );
+    return;
+  }
+
   e.respondWith(
     caches.match(e.request).then(function(hit){
       if (hit) return hit;
@@ -23,8 +38,6 @@ self.addEventListener("fetch", function(e){
         var copy = res.clone();
         caches.open(CACHE).then(function(c){ c.put(e.request, copy); });
         return res;
-      }).catch(function(){
-        return caches.match("./index.html");
       });
     })
   );
