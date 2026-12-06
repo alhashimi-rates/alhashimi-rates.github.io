@@ -567,7 +567,7 @@ function fillSelects(){
     return a.n.localeCompare(b.n, "ar");
   });
   ["from","to"].forEach(function(id){
-    var sel = $(id), cur = sel.value, def = (id === "from") ? "USD" : "EGP";
+    var sel = $(id), cur = sel.value, def = (id === "from") ? "USD" : "EG";
     sel.innerHTML = list.map(function(o){ return '<option value="' + o.c + '">' + o.n + '</option>'; }).join("");
     var has = false;
     for (var i = 0; i < list.length; i++) { if (list[i].c === cur) { has = true; break; } }
