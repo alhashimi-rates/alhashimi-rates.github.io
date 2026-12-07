@@ -11,7 +11,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="هاشم لمعرفة أسعار العملات">
 <meta property="og:title" content="هاشم لمعرفة أسعار العملات">
-<meta property="og:description" content="سعر السوق وسعر جوجل والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، وكل رقم بمصدره.">
+<meta property="og:description" content="سعر السوق ومتوسط السوق والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، وكل رقم بمصدره.">
 <meta property="og:url" content="https://alhashimi-rates.github.io/">
 <meta property="og:image" content="https://alhashimi-rates.github.io/og.png">
 <meta property="og:image:secure_url" content="https://alhashimi-rates.github.io/og.png">
@@ -22,10 +22,10 @@
 <meta property="og:locale" content="ar_AR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="هاشم لمعرفة أسعار العملات">
-<meta name="twitter:description" content="سعر السوق وسعر جوجل والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، وكل رقم بمصدره.">
+<meta name="twitter:description" content="سعر السوق ومتوسط السوق والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، وكل رقم بمصدره.">
 <meta name="twitter:image" content="https://alhashimi-rates.github.io/og.png">
 <title>هاشم لمعرفة أسعار العملات</title>
-<meta name="description" content="هاشم لمعرفة أسعار العملات — سعر السوق وسعر جوجل والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، مع مصدر كل رقم.">
+<meta name="description" content="هاشم لمعرفة أسعار العملات — سعر السوق ومتوسط السوق والسعر الرسمي للدينار الليبي والجنيه المصري وجميع عملات العالم، مع مصدر كل رقم.">
 <style>
 :root{
   --bg:#eef2f0; --card:#ffffff; --ink:#0f1f1c; --ink-2:#2b3d39; --muted:#6b7d78; --faint:#8fa19c; --line:#e6ebe9;
@@ -273,7 +273,7 @@ footer{padding:2px 4px 0}
       <div class="mark"><img src="icon.svg" alt=""></div>
       <div>
         <h1>هاشم لمعرفة أسعار العملات</h1>
-        <p class="sub">سوق · جوجل · رسمي — وكل رقم بمصدره</p>
+        <p class="sub">سوق · متوسط · رسمي — وكل رقم بمصدره</p>
       </div>
     </div>
     <div class="hbtns">
@@ -357,7 +357,7 @@ footer{padding:2px 4px 0}
       <span class="hint">لكل 1 دولار أمريكي</span>
     </div>
     <table>
-      <thead><tr><th>الدولة</th><th>سوق</th><th>جوجل</th><th>رسمي</th></tr></thead>
+      <thead><tr><th>الدولة</th><th>سوق</th><th>متوسط</th><th>رسمي</th></tr></thead>
       <tbody id="pairs"></tbody>
     </table>
     <div class="srcnote" id="pairsSrc"></div>
@@ -371,7 +371,7 @@ footer{padding:2px 4px 0}
     <input class="search" id="q" type="search" inputmode="search" autocomplete="off"
            placeholder="ابحث باسم الدولة: مصر، نيجيريا، السودان…" aria-label="بحث عن دولة">
     <table>
-      <thead class="sticky"><tr><th>الدولة</th><th>سوق</th><th>جوجل</th><th class="star"></th></tr></thead>
+      <thead class="sticky"><tr><th>الدولة</th><th>سوق</th><th>متوسط</th><th class="star"></th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
     <div class="count" id="count"></div>
@@ -388,7 +388,7 @@ footer{padding:2px 4px 0}
     </div>
     <div class="srcs">
       <div>سعر السوق: <a href="https://vitalitynode.com/lab/atlas/" target="_blank" rel="noopener">VitalityNode</a> — متوسطات تداول الأفراد بالدولار الرقمي.</div>
-      <div>سعر جوجل (منتصف السوق): <a href="https://open.er-api.com/" target="_blank" rel="noopener">ER-API</a>.</div>
+      <div>متوسط السوق: <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a> — نفس نوع الرقم اللي جوجل بيعرضه، ومش سعر بنك مركزي.</div>
       <div>الرسمي: البنك المركزي المصري، مصرف ليبيا المركزي، وبنوك مركزية أخرى عبر جداول VitalityNode.</div>
     </div>
     <div class="footnote" id="footnote"></div>
@@ -465,6 +465,32 @@ function getJSON(url, ms){
     .then(function(j){ clearTimeout(timer); return j; }, function(e){ clearTimeout(timer); throw e; });
 }
 
+var MID_KEY = "rates.mid.v2";
+function midCached(){
+  try {
+    var o = JSON.parse(localStorage.getItem(MID_KEY) || "null");
+    if (o && o.body && o.next && Date.now() < o.next) return o.body;
+  } catch(e){}
+  return null;
+}
+function midJob(url){
+  var c = midCached();
+  if (c) return Promise.resolve({k:"mid", v:c});
+  return getJSON(url).then(function(v){
+    try {
+      var nx = v.time_next_update_unix ? v.time_next_update_unix * 1000 : Date.now() + 12 * 3600 * 1000;
+      localStorage.setItem(MID_KEY, JSON.stringify({body:v, next:nx}));
+    } catch(e){}
+    return {k:"mid", v:v};
+  }, function(e){
+    try {
+      var o = JSON.parse(localStorage.getItem(MID_KEY) || "null");
+      if (o && o.body) return {k:"mid", v:o.body};
+    } catch(err){}
+    return {k:"mid", e:e};
+  });
+}
+
 function urls(){
   var d = todayIn("Africa/Tripoli");
   return {
@@ -479,7 +505,7 @@ function pick(res){
   var s = {rows:[], byC:{}, mid:{}, missing:[]};
   var r = res.mid;
   if (r && r.rates) { s.mid = r.rates; s.midDate = d10any(r.time_last_update_utc); }
-  else s.missing.push("سعر جوجل (منتصف السوق)");
+  else s.missing.push("متوسط السوق");
 
   r = res.gap;
   if (r && r.countries && r.countries.length) {
@@ -541,10 +567,10 @@ function renderHero(){
     '<div class="hr"></div>' +
     '<div class="two">' +
       '<div>' +
-        '<div class="lbl"><span class="dot b"></span>سعر جوجل</div>' +
+        '<div class="lbl"><span class="dot b"></span>متوسط السوق</div>' +
         '<div class="num">' + (pG ? fmt(pG, 3) : "—") + '</div>' +
         '<div class="unit">جنيه لكل 1 دينار</div>' +
-        '<div class="src">منتصف السوق · ' + (fmtDay(midD) || "—") + '</div>' +
+        '<div class="src">نفس نوع الرقم اللي جوجل بيعرضه · ExchangeRate-API · ' + (fmtDay(midD) || "—") + '</div>' +
       '</div>' +
       '<div>' +
         '<div class="lbl"><span class="dot g"></span>سعر رسمي</div>' +
@@ -558,7 +584,7 @@ function renderHero(){
   var gm = gapPct(pM, pO), gj = gapPct(pM, pG);
   var g = [];
   if (gm !== null) g.push('<b>السوق ' + (gm < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gm),1) + '٪ من الرسمي</b>');
-  if (gj !== null) g.push('و' + (gj < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gj),1) + '٪ من جوجل');
+  if (gj !== null) g.push('و' + (gj < 0 ? "أقل " : "أعلى ") + fmt(Math.abs(gj),1) + '٪ من متوسط السوق');
   $("gaps").innerHTML = g.length ? g.join('<span> · </span>') : "";
 }
 
@@ -577,7 +603,7 @@ function renderPairs(){
     '</tr>');
   });
   $("pairs").innerHTML = out.join("");
-  $("pairsSrc").textContent = "السوق بتاريخ " + (fmtDay(s.gapDate) || "—") + " · جوجل بتاريخ " + (fmtDay(s.midDate) || "—");
+  $("pairsSrc").textContent = "السوق بتاريخ " + (fmtDay(s.gapDate) || "—") + " · متوسط السوق بتاريخ " + (fmtDay(s.midDate) || "—");
 }
 
 function sortedRows(){
@@ -624,7 +650,7 @@ function renderNotes(){
   var old = age > 3;
   var n = [];
   n.push('<div class="row"><span class="d"></span><div><b>سعر السوق</b> = متوسط تداول الأفراد بالدولار الرقمي (VitalityNode). ده مش سعر الصرافة النقدي، وبيختلف عنه.</div></div>');
-  n.push('<div class="row"><span class="d b"></span><div><b>سعر جوجل</b> = سعر منتصف السوق بين البنوك (ER-API). ده نفس نوع الرقم اللي بتعرضه جوجل في محوّل العملات، ومش سعر بنك مركزي.</div></div>');
+  n.push('<div class="row"><span class="d b"></span><div><b>متوسط السوق</b> = سعر منتصف السوق بين البنوك من <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ExchangeRate-API</a>. ده نفس نوع الرقم اللي بتعرضه جوجل في محوّل العملات، ومش سعر بنك مركزي.</div></div>');
   n.push('<div class="row"><span class="d g"></span><div><b>السعر الرسمي</b> = جدول البنك المركزي للبلد. لو الدولة ملهاش سعر سوق موثوق، بيظهر الرسمي مكانه ومكتوب عليه «رسمي فقط» — مفيش رقم سوق مخترع.</div></div>');
   n.push('<div class="row"><span class="d"></span><div><b>ملاحظة مرجعية، ليست سعرًا حيًا (كُتبت ' + fmtDay(SOUQ_DATE) + '، ' + ageTxt + '):</b> الدولار النقدي في سوق المشير بليبيا كان نحو ' + SOUQ_RANGE + ' د.ل، أي أقل بنحو 4٪ من متوسط تداول الأفراد المعروض فوق.' + (old ? ' <b style="color:var(--market)">الملاحظة قديمة، لا تعتمد عليها.</b>' : '') + '</div></div>');
   n.push('<div class="row"><span class="d"></span><div>البنوك المركزية بتنشر أيام العمل بس. لو النهاردة عطلة، الرقم الرسمي هو آخر ما نُشر وتاريخه مكتوب تحته.</div></div>');
@@ -779,7 +805,7 @@ function shareText(){
   var pO = (s.egpOff && s.lydOff) ? s.egpOff / s.lydOff : null;
   var L = ["دينار ليبي \u21c4 جنيه مصري — هاشم لمعرفة أسعار العملات"];
   if (pM) L.push("سعر السوق: " + fmt(pM,3) + " جنيه لكل دينار (" + (fmtDay(s.gapDate) || "") + ")");
-  if (pG) L.push("سعر جوجل: " + fmt(pG,3) + " جنيه لكل دينار");
+  if (pG) L.push("متوسط السوق: " + fmt(pG,3) + " جنيه لكل دينار");
   if (pO) L.push("السعر الرسمي: " + fmt(pO,3) + " جنيه لكل دينار");
   L.push("https://alhashimi-rates.github.io/");
   return L.join("\n");
@@ -849,9 +875,9 @@ function load(){
   document.body.classList.add("loading");
   $("refresh").classList.add("spin");
   var U = urls();
-  var keys = Object.keys(U);
-  var jobs = keys.map(function(k){
-    return getJSON(U[k]).then(function(v){ return {k:k, v:v}; }, function(e){ return {k:k, e:e}; });
+  var jobs = [midJob(U.mid)];
+  ["gap","cbe","cbl"].forEach(function(k){
+    jobs.push(getJSON(U[k]).then(function(v){ return {k:k, v:v}; }, function(e){ return {k:k, e:e}; }));
   });
   Promise.all(jobs).then(function(list){
     var res = {}, failed = [];
